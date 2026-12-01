@@ -1,0 +1,8 @@
+/ruff.toml
+/.ruff_cache/
+tools/
+tools/logic_editor/local/
+src/
+.apignore
+logic/logic.json
+logic/rules.json
