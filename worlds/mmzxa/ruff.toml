@@ -1,6 +1,6 @@
 # Archipelago's own ruff.toml (at the root of the fork, two folders up), plus what this world adds.
 extend = "../../ruff.toml"
-extend-exclude = ["build", "apnds", "data", "logic", "rom"]
+extend-exclude = ["build", "apnds", "data", "logic", "rom", "tools"]
 
 [lint]
 extend-select = ["ANN"]  # Archipelago's style guide asks for type annotations; this enforces it
