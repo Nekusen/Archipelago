@@ -32671,13 +32671,10 @@
           "from": "q03/section-1",
           "to": "q04",
           "rule": {
-            "rule": "Has",
+            "rule": "True_",
             "options": [],
             "filtered_resolution": false,
-            "args": {
-              "item_name": "Model A",
-              "count": 1
-            }
+            "args": {}
           }
         },
         "q03 script to d01": {

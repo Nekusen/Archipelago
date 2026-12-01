@@ -48,11 +48,11 @@ def fight_skipped(world, boss_id: str) -> bool:
 
 
 def fight_requirement(world, boss_id: str) -> dict:
-    """What the logic asks for one fight: the YAML's requirement in place of any Mega Man, and
-    nothing for a fight that never starts."""
+    """What the logic asks for one fight: the YAML's requirement in place of the fight's default
+    (any Mega Man; Model A for Albert), and nothing for a fight that never starts."""
     if fight_skipped(world, boss_id):
         return F.req_free()
-    return boss_requirements(world).get(boss_id, F.DEFAULT_BOSS_REQ)
+    return boss_requirements(world).get(boss_id, F.default_boss_req(boss_id))
 
 
 @dataclasses.dataclass()

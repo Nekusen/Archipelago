@@ -118,8 +118,9 @@ _REACH_RE = re.compile(r"^REACH\(([A-Za-z][0-9]{2})(?:/([A-Za-z0-9_-]+))?\)$", r
 # Boss anchoring
 
 # The document only anchors a fight: a `boss` tag on its arena region, or a BOSS_<ID> atom where
-# there is no such region. The fight asks for any Mega Man, or for what the player's boss_logic
-# says in its place. DEFEATED_<ID> is the event of having beaten the boss, for what it opens.
+# there is no such region. The fight asks for its default (any Mega Man; Model A for Albert, its
+# own `req`), or for what the player's boss_logic says in its place. DEFEATED_<ID> is the event of
+# having beaten the boss, for what it opens.
 BOSSES = {
     "buckfire": {"name": "Buckfire", "room": "c02"},
     "chronoforce": {"name": "Chronoforce", "room": "e04"},
@@ -136,7 +137,7 @@ BOSSES = {
     "hedgeshock": {"name": "Hedgeshock", "room": "a04"},
     "bifrost": {"name": "Bifrost", "room": "o03"},
     "prometheus_pandora": {"name": "Prometheus & Pandora", "room": "p04"},
-    "albert": {"name": "Albert", "room": "q04"},
+    "albert": {"name": "Albert", "room": "q04", "req": {"normal": [["A"]]}},
 }
 # The mini-bosses that guard a stretch of a room: no locations, no events, only a fight in the
 # way. The skip_minibosses option takes them out, all but the one that `stays`: Spidrill's
@@ -155,6 +156,20 @@ SKIPPED_MINIBOSSES = frozenset(b for b, v in MINIBOSSES.items() if not v.get("st
 FIGHTS = {**BOSSES, **MINIBOSSES}
 BOSS_ATOMS = {"BOSS_" + b.upper(): b for b in FIGHTS}
 DEFAULT_BOSS_REQ = {"normal": [["MEGAMAN"]]}
+
+
+def default_boss_req(boss_id: str) -> dict:
+    """What one fight asks for when the player's boss_logic says nothing about it."""
+    return FIGHTS[boss_id].get("req", DEFAULT_BOSS_REQ)
+
+
+def default_boss_req_text(boss_id: str) -> str:
+    """That default in words, for the editor: 'any Mega Man', 'Model A'."""
+    words = {**FORM_ITEM, **MACRO_NOTES}
+    alternatives = default_boss_req(boss_id)["normal"]
+    return " | ".join(" & ".join(words.get(atom, atom) for atom in alt) for alt in alternatives)
+
+
 DEFEATED_PREFIX = "Defeated: "
 DEFEATED_EVENT = {"DEFEATED_" + b.upper(): DEFEATED_PREFIX + v["name"] for b, v in BOSSES.items()}
 GOAL_BOSS = "albert"
@@ -255,8 +270,13 @@ def atom_catalog(exclude=(), gates=()):
             {
                 "id": atom,
                 "group": "boss",
-                "label": "%s (%s%s) - any Mega Man, or the YAML's requirement"
-                % (b["name"], room_label(b["room"]), ", mini-boss" if bid in MINIBOSSES else ""),
+                "label": "%s (%s%s) - %s, or the YAML's requirement"
+                % (
+                    b["name"],
+                    room_label(b["room"]),
+                    ", mini-boss" if bid in MINIBOSSES else "",
+                    default_boss_req_text(bid),
+                ),
             }
         )
     for atom, event in DEFEATED_EVENT.items():

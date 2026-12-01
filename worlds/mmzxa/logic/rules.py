@@ -3489,7 +3489,7 @@ LOCATIONS["Ouroboros 3: Weapon Energy L (3)"] = Spot("q03/region-4", True_())
 LOCATIONS["Ouroboros 3: Weapon Energy L (4)"] = Spot("q03/region-4", True_())
 # region Section 1
 ENTRANCES["q03 door (5920,752)"] = Edge("q03/section-1", "q03/region-2", True_())  # internal -> Region 2
-ENTRANCES["q03 door (6624,752)"] = Edge("q03/section-1", "q04", Has("Model A"))  # door -> Ouroboros 4
+ENTRANCES["q03 door (6624,752)"] = Edge("q03/section-1", "q04", True_())  # door -> Ouroboros 4
 #   <- Ouroboros 4
 
 # --- Ouroboros 4 [q04]
@@ -3497,7 +3497,7 @@ ENTRANCES["q03 door (6624,752)"] = Edge("q03/section-1", "q04", Has("Model A")) 
 ENTRANCES["q04 door (288,560)"] = Edge("q04", "q03/section-1", True_())  # door -> Ouroboros 3/Section 1
 ENTRANCES["q04 script to q03"] = Edge("q04", "q03/section-1", True_())  # story -> Ouroboros 3/Section 1
 #   <- Ouroboros 3
-LOCATIONS["Defeat Albert"] = Spot("q04", BossRequirement("albert"))  # the player's boss_logic requirement
+LOCATIONS["Defeat Albert"] = Spot("q04", BossRequirement("albert"))  # Model A, or the player's boss_logic requirement
 LOCATIONS["Defeated: Albert"] = LOCATIONS["Defeat Albert"]  # event
 LOCATIONS["Defeat Albert (goal)"] = LOCATIONS["Defeat Albert"]  # the Victory event
 

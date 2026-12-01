@@ -223,7 +223,7 @@
    "unsure": false
   },
   "Defeat Albert": {
-   "note": "the player's boss_logic requirement",
+   "note": "Model A, or the player's boss_logic requirement",
    "req": {
     "normal": [
      [
@@ -2726,19 +2726,6 @@
     "normal": [
      [
       "MEGAMAN"
-     ]
-    ]
-   },
-   "unsure": false
-  },
-  "q03 door (6624,752)": {
-   "dst_pos": null,
-   "note": "",
-   "pos": null,
-   "req": {
-    "normal": [
-     [
-      "A"
      ]
     ]
    },

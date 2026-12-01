@@ -2,8 +2,8 @@
 
 A logic-only restriction: the seed never routes the player through a boss they are not
 equipped for by their own standard. A boss or mini-boss the YAML names asks for what the
-YAML says and nothing else; the rest ask for any Mega Man. The YAML uses the same syntax as
-the logic editor.
+YAML says and nothing else; the rest ask for their default: any Mega Man, Model A for Albert.
+The YAML uses the same syntax as the logic editor.
 """
 
 import re

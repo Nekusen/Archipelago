@@ -141,9 +141,10 @@ class BossLogic(OptionDict):
     one. An empty requirement ("") means anything goes for that fight.
 
     Albert has Model A as its only requirement, since the fight is pretty much designed to use it.
+    Writing a requirement for Albert here replaces Model A too.
 
     Keep it mind it OVERRIDES the default requirements, so in order to add extra requirements
-    but keep the Mega Man Form as a requirement, add MEGAMAN to it.
+    but keep the Mega Man Form as a requirement, add MEGAMAN to it (or "Model A" for Albert).
 
     It only restricts the logic: in game you can fight with whatever you
     have. What it guarantees is that the seed never forces you through a boss
