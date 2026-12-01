@@ -53,9 +53,10 @@ def create_items(world: MMZXAWorld) -> None:
 
     pool = [world.create_item(name) for name in world_items]
 
-    remaining = len(world.active_locations()) - len(pool)
+    location_count = len(world.multiworld.get_unfilled_locations(world.player))
+    remaining = location_count - len(pool)
     if remaining < 0:
-        raise OptionError(f"[{world.player_name}] {len(pool)} items for {len(world.active_locations())} locations")
+        raise OptionError(f"[{world.player_name}] {len(pool)} items for {location_count} locations")
     pool += [world.create_filler() for _ in range(remaining)]
     world.multiworld.itempool += pool
 
@@ -83,12 +84,12 @@ def _get_starting_items(world: MMZXAWorld) -> list[str]:
 
 def _get_world_items(world: MMZXAWorld, starting_items: list[str]) -> list[str]:
     world_items = [
-        _get_disk_items(world),
-        _get_form_items(world),
+        *_get_disk_items(world),
+        *_get_form_items(world),
         HUMAN_ITEM_BY_CHARACTER[world.options.character.value],
-        _get_keys_items(world),
-        _get_upgrades_items(world),
-        _get_warp_items(world),
+        *_get_keys_items(world),
+        *_get_upgrades_items(world),
+        *_get_warp_items(world),
     ]
     for item in starting_items:
         world_items.remove(item)

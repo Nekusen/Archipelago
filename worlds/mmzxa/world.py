@@ -88,8 +88,8 @@ class MMZXAWorld(World):
 
     @override
     def create_regions(self) -> None:
-        regions.create_regions(self)
-        locations.create_all_locations(self)
+        world_regions = regions.create_regions(self)
+        locations.create_all_locations(self, world_regions)
 
     @override
     def create_items(self) -> None:

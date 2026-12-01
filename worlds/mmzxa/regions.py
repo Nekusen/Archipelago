@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from .world import MMZXAWorld
 
 
-def create_regions(world: MMZXAWorld) -> None:
+def create_regions(world: MMZXAWorld) -> dict[str, Region]:
     if rules.ERRORS:
         raise ValueError("logic/rules.py was generated from a document with errors. Fix them in the logic editor")
     regions = get_game_regions(world)
@@ -19,6 +19,7 @@ def create_regions(world: MMZXAWorld) -> None:
         world.create_entrance(
             regions[edge.src], regions[edge.dst], edge.rule, name, force_creation=name == document.START_ENTRANCE
         )
+    return regions
 
 
 def get_game_regions(world: MMZXAWorld) -> dict:

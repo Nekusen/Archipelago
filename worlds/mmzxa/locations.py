@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from BaseClasses import ItemClassification, Location
+from BaseClasses import ItemClassification, Location, Region
 from rule_builder.rules import Has
 
-from . import regions
 from .constants import GAME_NAME
 from .data.locations import BOSSES, DISKS, LOCATIONS, MISSIONS, PICKUPS, UPGRADES, WARPS
 from .data.model import (
@@ -33,7 +32,7 @@ LOCATION_NAME_TO_ID = {name: location.id for name, location in LOCATIONS.items()
 
 
 def _get_names(*categories: str) -> set[str]:
-    return {name for name, location in LOCATIONS.items() if location.category == categories}
+    return {name for name, location in LOCATIONS.items() if location.category in categories}
 
 
 LOCATION_GROUPS = {
@@ -55,8 +54,7 @@ class MMZXALocation(Location):
     game = GAME_NAME
 
 
-def create_all_locations(world: MMZXAWorld) -> None:
-    world_regions = regions.get_game_regions(world)
+def create_all_locations(world: MMZXAWorld, world_regions: dict[str, Region]) -> None:
     _create_disk_locations(world, world_regions)
     _create_mission_locations(world, world_regions)
     _create_boss_locations(world, world_regions)
@@ -102,6 +100,8 @@ def _create_warpsanity_locations(world: MMZXAWorld, world_regions: dict) -> None
 
 
 def _add_location(world: MMZXAWorld, world_regions: dict, location_name: str, location_id: int) -> None:
+    if not LOCATIONS[location_name].active:
+        return
     spot: Spot = rules.LOCATIONS[location_name]
     location = MMZXALocation(world.player, location_name, location_id, world_regions[spot.region])
     world.set_rule(location, spot.rule)
