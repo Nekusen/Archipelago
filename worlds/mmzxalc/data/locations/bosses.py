@@ -1,0 +1,36 @@
+from ..bosses import (
+    AEOLUS,
+    ARGOYLE_UGOYLE,
+    ATLAS,
+    BIFROST,
+    BUCKFIRE,
+    CHRONOFORCE,
+    HEDGESHOCK,
+    PROMETHEUS_PANDORA,
+    QUEENBEE,
+    ROSPARK,
+    SIARNAQ,
+    SPIDRILL_NEO,
+    THETIS,
+    VENT_AILE,
+    VULTURON,
+)
+from ..model import BossLocation
+
+BOSSES: dict[str, BossLocation] = {
+    "Defeat Buckfire": BossLocation(id=0x0200, boss=BUCKFIRE, room="c02"),
+    "Defeat Rospark": BossLocation(id=0x0201, boss=ROSPARK, room="f04"),
+    "Defeat Chronoforce": BossLocation(id=0x0202, boss=CHRONOFORCE, room="e04"),
+    "Defeat Queenbee": BossLocation(id=0x0203, boss=QUEENBEE, room="i04"),
+    "Defeat Vulturon": BossLocation(id=0x0204, boss=VULTURON, room="l04"),
+    "Defeat Argoyle & Ugoyle": BossLocation(id=0x0205, boss=ARGOYLE_UGOYLE, room="n01"),
+    "Defeat Hedgeshock": BossLocation(id=0x0206, boss=HEDGESHOCK, room="a04"),
+    "Defeat Bifrost": BossLocation(id=0x0207, boss=BIFROST, room="o03"),
+    "Defeat Spidrill Neo": BossLocation(id=0x0208, boss=SPIDRILL_NEO, room="m04"),
+    "Defeat Prometheus & Pandora": BossLocation(id=0x0209, boss=PROMETHEUS_PANDORA, room="p04"),
+    "Defeat Aeolus": BossLocation(id=0x020A, boss=AEOLUS, room="k04"),
+    "Defeat Thetis": BossLocation(id=0x020B, boss=THETIS, room="j04"),
+    "Defeat Atlas": BossLocation(id=0x020C, boss=ATLAS, room="g04"),
+    "Defeat Siarnaq": BossLocation(id=0x020D, boss=SIARNAQ, room="h01"),
+    "Defeat Vent/Aile": BossLocation(id=0x020E, boss=VENT_AILE, room="m02"),
+}

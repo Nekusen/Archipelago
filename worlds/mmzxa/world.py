@@ -108,8 +108,14 @@ class MMZXAWorld(World):
     def fill_slot_data(self) -> dict[str, Any]:
         required_disks, total_disks = items.disk_counts(self.options)
         return {
+            "version": self.world_version.as_simple_string(),
+            "character": self.options.character.value,
             "death_link": bool(self.options.death_link.value),
             "warpsanity": bool(self.options.warpsanity.value),
+            "infinite_lives": bool(self.options.infinite_lives.value),
+            "camp_ladder": bool(self.options.camp_ladder.value),
+            "skip_boss_rush": bool(self.options.skip_boss_rush.value),
+            "skip_minibosses": self.options.skip_minibosses.value,
             "goal_requirements": {
                 "secret_disks": {
                     "required_secret_disks": required_disks,
