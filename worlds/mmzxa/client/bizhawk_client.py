@@ -29,6 +29,7 @@ from ..data.forms import HUMAN_FORM_ID
 from ..data.items import AREA_ACCESS_ITEMS, WARP_POINT_ITEMS
 from ..data.rooms import ROOMS
 from . import checks, deathlink, goal_line, items, missions, notices, pickups, tracker, warps
+from .commands import COMMANDS
 from .layouts import SaveBlock, Snapshot
 from .structs import load
 from .tickview import TickView
@@ -88,12 +89,9 @@ class MMZXAClient(BizHawkClient):
         super().__init__()
         self.logger = logging.getLogger("Client")
         self.slot_name = None
-        # self.pending_where = False  # /mmzxa_where asked for the position
-        self.icons_enabled = True  # /mmzxa_icons: pickups drawn as the item they hold
+        self.icons_enabled = True
         self.notify_cfg = {"received": 2, "sent": 2}
-        # self.notify_user_set = False
         self.notify_style = "full"
-        # self.notify_style_user = False
         self.stage_failed = set()
         self._initialize_client()
 
@@ -109,18 +107,13 @@ class MMZXAClient(BizHawkClient):
                 await self._run_isolated("deathlink send", deathlink.detect_death(self, ctx, tick_view))
             if not self._in_play(tick_view):
                 return
-            # if self.pending_where:
-            #    self.pending_where = False
-            #    log_where(tick)
             await self._run_isolated("position", tracker.send_position(self, ctx, tick_view))
-            # what the stages that only look are shown: the ones that write load their own copies
             block, snapshot = await load(ctx, (SaveBlock, LIVE_BLOCK), (Snapshot, PLAYER_SNAPSHOT))
             await self._run_isolated("pickup state", pickups.sync_pickup_state(self, ctx))
             await self._run_isolated("checks", checks.sync_locations(self, ctx, block, snapshot))
             if self.warpsanity:
                 await self._run_isolated("warps bought", warps.sync_warp_points(ctx, tick_view))
             await self._run_isolated("missions", missions.sync_mission_state(self, ctx, tick_view))
-            # everything that follows from the items waits for the connection's list
             if self.items_synced:
                 await self._run_isolated("items", items.sync_items(self, ctx, tick_view))
                 await self._run_isolated("forms", items.revert_unowned_form(self, ctx, tick_view))
@@ -152,8 +145,8 @@ class MMZXAClient(BizHawkClient):
         if style in NOTIFY_STYLES:
             self.notify_style = style
 
-        # for name, fn in COMMANDS.items():
-        #    ctx.command_processor.commands[name] = fn
+        for name, fn in COMMANDS.items():
+            ctx.command_processor.commands[name] = fn
 
     async def _run_isolated(self, name: str, coroutine: Awaitable[None]) -> None:
         """Run the coroutine isolated from the others, and log if it fails. Skips it for the next iterations."""
@@ -225,7 +218,6 @@ class MMZXAClient(BizHawkClient):
         self.setup_done = False
         self.ingame_ticks = 0
         self.pos_last = None
-        # slot options, until _setup reads them
         self.death_link_enabled = False
         self.warpsanity = False
         self.required_disks = 0
@@ -236,7 +228,6 @@ class MMZXAClient(BizHawkClient):
         self.notify_queue = collections.deque()
         self.notified_items = None
         self.scout_requested = set()
-        # self.connected_at = 0.0
         self.items_synced = False
         self.transport_nodes = {}
         self.goal_line_written = None
@@ -259,7 +250,6 @@ class MMZXAClient(BizHawkClient):
         if cmd == "Connected":
             pass
             self.pending_sent = set()
-            # self.connected_at = monotonic()
             self.items_synced = False
         elif cmd == "ReceivedItems":
             self.items_synced = True
