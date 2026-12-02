@@ -12618,30 +12618,114 @@
      "from": "g03",
      "to": "g03/section-2",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model H",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Hedgeshock",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Rospark",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "g03 door (1584,384)": {
      "from": "g03",
      "to": "g03/section-7",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model H",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Hedgeshock",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Rospark",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "g03 door (1712,384)": {
      "from": "g03",
      "to": "g03/section-8",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model H",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Hedgeshock",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Rospark",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "g03 door (1584,544)": {
@@ -12668,10 +12752,86 @@
      "from": "g03",
      "to": "g03/section-4",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model H",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Cleared: Crash Site (Oil Field)",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Cleared: Crash Site (Oil Field)",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Rospark",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Cleared: Crash Site (Oil Field)",
+           "count": 1
+          }
+         }
+        ]
+       }
+      ]
      }
     },
     "g03 door (1840,544)": {
@@ -12796,10 +12956,86 @@
      "from": "g03",
      "to": "g03/section-9",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model H",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Cleared: Crash Site (Oil Field)",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Cleared: Crash Site (Oil Field)",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Rospark",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Cleared: Crash Site (Oil Field)",
+           "count": 1
+          }
+         }
+        ]
+       }
+      ]
      }
     },
     "g03 door (3616,1120)": {
@@ -12891,18 +13127,29 @@
     "Oil Field 4: Disk B-1": {
      "region": "g04/section-1",
      "rule": {
-      "rule": "HasAny",
+      "rule": "And",
       "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_names": [
-        "Argoyle & Ugoyle",
-        "Bifrost",
-        "Buckfire",
-        "Model F",
-        "Vulturon"
-       ]
-      }
+      "children": [
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Defeated: Atlas",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model F",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "Oil Field 4: Disk O-1": {
@@ -15777,13 +16024,32 @@
       "filtered_resolution": false,
       "children": [
        {
-        "rule": "Has",
+        "rule": "And",
         "options": [],
         "filtered_resolution": false,
-        "args": {
-         "item_name": "Model H",
-         "count": 1
-        }
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model H",
+           "count": 1
+          }
+         },
+         {
+          "rule": "True_",
+          "options": [
+           {
+            "option": "worlds.mmzxalc.options.Character",
+            "value": 1,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {}
+         }
+        ]
        },
        {
         "rule": "And",

@@ -1302,15 +1302,19 @@ ENTRANCES["g02 door (1296,320)"] = Edge("g02/section-3", "g02/region-5", True_()
 # --- Oil Field 3 [g03]
 # region Main
 ENTRANCES["g03 door (288,368)"] = Edge("g03", "g02/region-10", True_())   # door -> Oil Field 2/Region 10
-ENTRANCES["g03 door (1152,544)"] = Edge("g03", "g03/section-2", True_())   # internal -> Section 2 gate 109   Needs electricity
-ENTRANCES["g03 door (1584,384)"] = Edge("g03", "g03/section-7", True_())   # internal -> Section 7
-ENTRANCES["g03 door (1712,384)"] = Edge("g03", "g03/section-8", True_())   # internal -> Section 8 gate 109
+ENTRANCES["g03 door (1152,544)"] = Edge("g03", "g03/section-2", Has("Model H") | Has("Hedgeshock") | Has("Rospark"))   # internal -> Section 2 gate 109   Needs electricity
+ENTRANCES["g03 door (1584,384)"] = Edge("g03", "g03/section-7", Has("Model H") | Has("Hedgeshock") | Has("Rospark"))   # internal -> Section 7
+ENTRANCES["g03 door (1712,384)"] = Edge("g03", "g03/section-8", Has("Model H") | Has("Hedgeshock") | Has("Rospark"))   # internal -> Section 8 gate 109
 ENTRANCES["g03 door (1584,544)"] = Edge("g03", "g03/section-5", True_())   # internal -> Section 5
 ENTRANCES["g03 door (1712,544)"] = Edge("g03", "g03/section-6", True_())   # internal -> Section 6 gate 109
-ENTRANCES["g03 door (1712,704)"] = Edge("g03", "g03/section-4", True_())   # internal -> Section 4
+ENTRANCES["g03 door (1712,704)"] = Edge(
+    "g03", "g03/section-4", Has("Model H") & Has("Cleared: Crash Site (Oil Field)") | Has("Hedgeshock")
+    & Has("Cleared: Crash Site (Oil Field)") | Has("Rospark") & Has("Cleared: Crash Site (Oil Field)"))   # internal -> Section 4
 ENTRANCES["g03 door (1840,544)"] = Edge("g03", "g03/section-3", True_())   # internal -> Section 3
 ENTRANCES["g03 door (2016,544)"] = Edge("g03", "g04", Has("Model H") | Has("Hedgeshock") | Has("Rospark"))   # door -> Oil Field 4
-ENTRANCES["g03 door (1840,704)"] = Edge("g03", "g03/section-9", True_())   # internal -> Section 9
+ENTRANCES["g03 door (1840,704)"] = Edge(
+    "g03", "g03/section-9", Has("Model H") & Has("Cleared: Crash Site (Oil Field)") | Has("Hedgeshock")
+    & Has("Cleared: Crash Site (Oil Field)") | Has("Rospark") & Has("Cleared: Crash Site (Oil Field)"))   # internal -> Section 9
 #   <- Oil Field 2, Oil Field 4, Transerver Network
 LOCATIONS["Oil Field 3: Warp Point"] = Spot("g03", True_())
 # region Section 2
@@ -1345,7 +1349,7 @@ LOCATIONS["Defeat Atlas"] = Spot("g04/section-1", BossRequirement("atlas"))   # 
 LOCATIONS["Defeated: Atlas"] = LOCATIONS["Defeat Atlas"]   # event
 LOCATIONS["Mission - Crash Site (Oil Field)"] = Spot("g04/section-1", Has("Defeated: Atlas") & Has("Model F"))
 LOCATIONS["Cleared: Crash Site (Oil Field)"] = LOCATIONS["Mission - Crash Site (Oil Field)"]   # event
-LOCATIONS["Oil Field 4: Disk B-1"] = Spot("g04/section-1", BREAKER)
+LOCATIONS["Oil Field 4: Disk B-1"] = Spot("g04/section-1", Has("Defeated: Atlas") & Has("Model F"))
 LOCATIONS["Oil Field 4: Disk O-1"] = Spot("g04/section-1", True_())
 
 # --- Legion HQ 1 [h01]
@@ -1578,7 +1582,8 @@ ENTRANCES["j01: region-5 -> region-2"] = Edge("j01/region-5", "j01/region-2", MO
 ENTRANCES["j01: region-5 -> region-7"] = Edge("j01/region-5", "j01/region-7", MOBILE)   # conn -> Region 7
 # region Region 6
 ENTRANCES["j01: region-6 -> region-5"] = Edge("j01/region-6", "j01/region-5", CLIMB)   # conn -> Region 5
-LOCATIONS["Highway 1: Biometal Upgrade"] = Spot("j01/region-6", Has("Model H") | Has("Chronoforce") & BREAKER & CLIMB)
+LOCATIONS["Highway 1: Biometal Upgrade"] = Spot(
+    "j01/region-6", Has("Model H") & ASHE | Has("Chronoforce") & BREAKER & CLIMB)
 # region Region 7
 ENTRANCES["j01: region-7 -> region-5"] = Edge("j01/region-7", "j01/region-5", CLIMB)   # conn -> Region 5
 ENTRANCES["j01 door (4320,1072)"] = Edge("j01/region-7", "j02", BossRequirement("cankerfly"))   # door -> Highway 2

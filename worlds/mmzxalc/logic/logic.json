@@ -576,7 +576,8 @@
    "req": {
     "normal": [
      [
-      "H"
+      "H",
+      "ASHE"
      ],
      [
       "CHRONOFORCE",
@@ -1246,7 +1247,8 @@
    "req": {
     "normal": [
      [
-      "BREAKER"
+      "DEFEATED_ATLAS",
+      "F"
      ]
     ]
    },
@@ -2423,7 +2425,101 @@
    "dst_pos": null,
    "note": "Needs electricity",
    "pos": null,
-   "req": null,
+   "req": {
+    "normal": [
+     [
+      "H"
+     ],
+     [
+      "HEDGESHOCK"
+     ],
+     [
+      "ROSPARK"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "g03 door (1584,384)": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "H"
+     ],
+     [
+      "HEDGESHOCK"
+     ],
+     [
+      "ROSPARK"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "g03 door (1712,384)": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "H"
+     ],
+     [
+      "HEDGESHOCK"
+     ],
+     [
+      "ROSPARK"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "g03 door (1712,704)": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "H",
+      "CRASH_SITE_OIL_FIELD"
+     ],
+     [
+      "HEDGESHOCK",
+      "CRASH_SITE_OIL_FIELD"
+     ],
+     [
+      "ROSPARK",
+      "CRASH_SITE_OIL_FIELD"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "g03 door (1840,704)": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "H",
+      "CRASH_SITE_OIL_FIELD"
+     ],
+     [
+      "HEDGESHOCK",
+      "CRASH_SITE_OIL_FIELD"
+     ],
+     [
+      "ROSPARK",
+      "CRASH_SITE_OIL_FIELD"
+     ]
+    ]
+   },
    "unsure": false
   },
   "g03 door (2016,544)": {
