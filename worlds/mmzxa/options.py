@@ -54,8 +54,7 @@ class RequiredSecretDisks(Range):
 
 
 class TotalSecretDisks(Range):
-    """How many Secret Disks go into the pool.
-    A total below Required Secret Disks is raised to match it."""
+    """How many Secret Disks go into the pool. Can't be lower than Required Secret Disks."""
 
     display_name = "Total Secret Disks"
     range_start = 1

@@ -55,10 +55,10 @@ def _cmd_goal(self: BizHawkClientCommandProcessor, *args: str) -> None:
     if handler.required_disks <= 0:
         logger.info("mmzxa_goal: no Secret Disk requirement.")
         return
-    goal = self.ctx.slot_data.get("goal_requirements", {}) if self.ctx.slot_data else {}
+    goal = self.ctx.slot_data.get("goal_requirements", {}).get("secret_disks") if self.ctx.slot_data else {}
     logger.info(
         f"mmzxa_goal: Secret Disks {received_counts(self.ctx)[DISK_ITEM]} of {handler.required_disks} "
-        f"received ({int(goal.get('secret_disks_total', handler.required_disks))} in the multiworld)."
+        f"received ({int(goal.get('total_secret_disks', handler.required_disks))} in the multiworld)."
     )
 
 

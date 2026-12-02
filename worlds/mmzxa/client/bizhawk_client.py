@@ -131,7 +131,9 @@ class MMZXAClient(BizHawkClient):
         self.death_link_enabled = bool(slot_data.get("death_link", False))
         self.warpsanity = bool(slot_data.get("warpsanity", False))
         self.transport_nodes = self._transport_nodes(self.warpsanity)
-        self.required_disks = int(slot_data.get("goal_requirements", {}).get("secret_disks", 0))
+        self.required_disks = int(
+            slot_data.get("goal_requirements", {}).get("secret_disks", {}).get("required_secret_disks", 0)
+        )
         self.human_item = slot_data.get("human_item") or None
         if self.death_link_enabled:
             await ctx.update_death_link(True)
