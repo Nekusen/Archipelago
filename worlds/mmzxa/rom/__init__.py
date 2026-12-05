@@ -97,7 +97,6 @@ def apply_code_patches(
     """
     forms.patch_form_grid(arm9)
     forms.patch_respawn_form(arm9)
-    doors.patch_scene_locks(arm9)
     upgrades.patch_life_ups(arm9)
     upgrades.patch_sub_tanks(arm9)
     upgrades.patch_weapon_energy_ups(arm9)
@@ -114,6 +113,7 @@ def apply_code_patches(
     pickups.patch_refill_cut(arm9)
     ui.patch_goal_line(arm9)
     ui.patch_notify(arm9)
+    doors.patch_scene_locks(arm9)
     travel.patch_quick_travel(arm9)
     story.patch_legion_arrival_cave(arm9)
     if skip_cutscenes:

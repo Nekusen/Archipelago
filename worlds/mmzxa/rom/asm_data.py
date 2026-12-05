@@ -72,15 +72,21 @@ SKIP_FLAGS_CAVES = (
 # src/asm/doors.s
 DOORS_HOOKS = (
     # (RAM, vanilla, patched)
-    (0x02068492, bytes.fromhex("417c"), bytes.fromhex("017c")),
-    (0x02068D12, bytes.fromhex("4a7c"), bytes.fromhex("0a7c")),
-    (0x02068D28, bytes.fromhex("8a7c"), bytes.fromhex("0a7c")),
-    (0x0206997E, bytes.fromhex("4a7c"), bytes.fromhex("0a7c")),
-    (0x02069994, bytes.fromhex("8a7c"), bytes.fromhex("0a7c")),
-    (0x02069CF8, bytes.fromhex("4a7c"), bytes.fromhex("0a7c")),
-    (0x02069D0E, bytes.fromhex("8a7c"), bytes.fromhex("0a7c")),
-    (0x0206A332, bytes.fromhex("4a7c"), bytes.fromhex("0a7c")),
-    (0x0206A34A, bytes.fromhex("8a7c"), bytes.fromhex("0a7c")),
+    (0x02068490, bytes.fromhex("0648417c"), bytes.fromhex("3bf1fefb")),
+    (0x02068D10, bytes.fromhex("3b494a7c"), bytes.fromhex("3af1beff")),
+    (0x02068D26, bytes.fromhex("36498a7c"), bytes.fromhex("3af1b5ff")),
+    (0x0206997C, bytes.fromhex("b6494a7c"), bytes.fromhex("3af188f9")),
+    (0x02069992, bytes.fromhex("b1498a7c"), bytes.fromhex("3af17ff9")),
+    (0x02069CF6, bytes.fromhex("c0494a7c"), bytes.fromhex("39f1cbff")),
+    (0x02069D0C, bytes.fromhex("ba498a7c"), bytes.fromhex("39f1c2ff")),
+    (0x0206A330, bytes.fromhex("48494a7c"), bytes.fromhex("39f1aefc")),
+    (0x0206A348, bytes.fromhex("42498a7c"), bytes.fromhex("39f1a4fc")),
+)
+DOORS_CAVES = (
+    # (RAM, code)
+    (0x021A3C90, bytes.fromhex(
+        "112100e0122108b4064a13689342064a01d0535c00e00023127c1a43111c08bc"
+        "7047c04628741702d0121202")),
 )
 
 # src/asm/forms.s

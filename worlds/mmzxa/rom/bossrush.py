@@ -3,9 +3,6 @@
 from . import asm_data
 from .overlays import one_overlay, patch_overlay
 
-# The room shuts its doors with the two flags that also mean "scene in progress", which the door
-# code gave up so that no scene seals a room (doors.py). The rush is the one place that must stay
-# sealed, so its handler writes the two flags the doors read instead: same bits, one byte lower.
 BOSS_RUSH_OVERLAY, RUSH_LOCK_PATCH = one_overlay(asm_data.RUSH_LOCK_OVERLAY_HOOKS)
 
 # Once the entrance scene ends, the handler leaves what beating all eight leaves: the rematch flags,
