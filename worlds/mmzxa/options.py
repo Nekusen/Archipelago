@@ -54,7 +54,8 @@ class RequiredSecretDisks(Range):
 
 
 class TotalSecretDisks(Range):
-    """How many Secret Disks go into the pool. Can't be lower than Required Secret Disks."""
+    """How many Secret Disks go into the pool. Only used with Secret Disks in Goal Requirements.
+    It will be raised to match Required Secret Disks if its lower."""
 
     display_name = "Total Secret Disks"
     range_start = 1
@@ -214,11 +215,11 @@ class NotifyStyle(Choice):
 
 OPTION_GROUPS = [
     OptionGroup("Goal", [Goal, GoalRequirements, RequiredSecretDisks, TotalSecretDisks]),
-    OptionGroup("Starting Options", [StartingForm, StartWithRedCardKey, CampLadder]),
+    OptionGroup("Starting Options", [Character, StartingForm, StartWithRedCardKey, CampLadder]),
     OptionGroup("Sanities", [Warpsanity]),
     OptionGroup("Logic", [BossLogic]),
     OptionGroup("Quality of Life", [SkipBossRush, SkipMinibosses, InfiniteLives]),
-    OptionGroup("Misc", [NotifyStyle, NotifyReceived, NotifySent]),
+    OptionGroup("Misc", [DeathLink, NotifyStyle, NotifyReceived, NotifySent]),
 ]
 
 

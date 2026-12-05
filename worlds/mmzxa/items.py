@@ -99,7 +99,8 @@ def _get_world_items(world: MMZXAWorld, starting_items: list[str]) -> list[str]:
 def _get_disk_items(world: MMZXAWorld) -> list[str]:
     if SECRET_DISKS not in world.options.goal_requirements:
         return []
-    return [DISK_ITEM for _ in range(world.options.total_secret_disks)]
+    _, total = disk_counts(world.options)
+    return [DISK_ITEM for _ in range(total)]
 
 
 def _get_form_items(world: MMZXAWorld) -> list[str]:

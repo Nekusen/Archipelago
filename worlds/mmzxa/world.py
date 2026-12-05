@@ -110,8 +110,6 @@ class MMZXAWorld(World):
             self.boss_requirements = bosses.parse_boss_logic(self.options.boss_logic.value)
         except ValueError as e:
             raise OptionError(f"[{self.player_name}] boss_logic: {e}") from e
-        if self.options.total_secret_disks < self.options.required_secret_disks:
-            raise OptionError(f"[{self.player_name}] total_secret_disks can't be lower than required_secret_disks")
         if not self.options.goal_requirements.value:
             raise OptionError(f"[{self.player_name}] goal_requirements can't be empty")
         self.boss_progression_items = frozenset(bosses.items_used(self.boss_requirements))
@@ -209,11 +207,6 @@ class MMZXAWorld(World):
 
     @override
     def write_spoiler_header(self, spoiler_handle: TextIO) -> None:
-        human_form = items.HUMAN_ITEM_BY_CHARACTER[self.options.character.value]
-        starting_form_id = self.options.starting_form
-        starting_form_name = human_form if starting_form_id == 0 else items.FORM_ITEM_NAMES[starting_form_id]
-        spoiler_handle.write(f"Starting form: {starting_form_name}\n")
-        spoiler_handle.write(f"Goal requirements: {self.options.goal_requirements}\n")
         requirements = bosses.describe(self.boss_requirements)
         spoiler_handle.write(f"Boss logic: {requirements}\n")
 
