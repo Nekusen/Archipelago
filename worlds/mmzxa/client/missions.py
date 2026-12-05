@@ -7,8 +7,8 @@ from ..data.addresses import (
     OUROBOROS_TRIP_TAKEN,
     TOWER_SCENE_SEEN,
     TOWER_SHUTTER_FLAG,
+    TRAIN_BUCKFIRE_DEFEATED,
     TRAIN_LESSON_FLAGS,
-    TRAIN_LESSON_OVER,
 )
 from ..data.bosses import ALBERT
 from ..data.locations import MISSIONS
@@ -110,7 +110,7 @@ def _get_flag_enforcement_fixes(
 ) -> tuple[list[int], list[int]]:
     flags_to_set, flags_to_clear = [], []
 
-    if live.mission(Mission.TRANSPORT_CONTAINER) >= TRAIN_LESSON_OVER and any(
+    if live.mission(Mission.TRANSPORT_CONTAINER) >= TRAIN_BUCKFIRE_DEFEATED and any(
         live.flag(flag) for flag in TRAIN_LESSON_FLAGS
     ):
         flags_to_clear += TRAIN_LESSON_FLAGS

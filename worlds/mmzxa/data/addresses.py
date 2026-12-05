@@ -76,7 +76,7 @@ TRAIN_LESSON_FLAGS = (87, 89, 90)
 # The flags that shut doors: the "scene in progress" ones of a save from before the door patch, and
 # the two of the boss rush, which would shut every door of the game if a teleport carried them out
 SCENE_LOCK_FLAGS = (911, 912, 903, 896)
-TRAIN_LESSON_OVER = 2  # the Train mission's byte once its opening scene is over
+TRAIN_BUCKFIRE_DEFEATED = 7
 # From the end of the Train mission until the story repairs the train, it stays parked at the
 # station and shuttles the player between its two platforms (flag 88): the car to Train 2 is out
 # of reach meanwhile, so the repaired train has to leave the shuttle behind, as the story's repair does
