@@ -1945,6 +1945,20 @@
    "req": null,
    "unsure": false
   },
+  "c02 door (1760,752)": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "TRAIN_REPAIR",
+      "TRANSPORT_CONTAINER"
+     ]
+    ]
+   },
+   "unsure": false
+  },
   "c04 script to d01": {
    "dst_pos": [
     2348,

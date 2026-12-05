@@ -1758,10 +1758,29 @@
      "from": "c02/train-3-entrance",
      "to": "c03/section-1",
      "rule": {
-      "rule": "True_",
+      "rule": "And",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Train Repair",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Cleared: Transport Container",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "c02 script to c01": {

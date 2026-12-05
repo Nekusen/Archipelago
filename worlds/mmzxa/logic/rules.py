@@ -642,7 +642,8 @@ LOCATIONS["Train 2: Energy Capsule L"] = Spot("c02/train-1-entrance", True_())
 # region Train 3 Entrance
 ENTRANCES["c02: train-3-entrance -> boss-arena"] = Edge(
     "c02/train-3-entrance", "c02/boss-arena", BossRequirement("buckfire"))   # conn -> Boss Arena
-ENTRANCES["c02 door (1760,752)"] = Edge("c02/train-3-entrance", "c03/section-1", True_())   # door -> Train 3/Section 1
+ENTRANCES["c02 door (1760,752)"] = Edge(
+    "c02/train-3-entrance", "c03/section-1", Has("Train Repair") & Has("Cleared: Transport Container"))   # door -> Train 3/Section 1
 #   <- Train 1, Train 3
 
 # --- Train 3 [c03]
