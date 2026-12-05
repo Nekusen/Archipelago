@@ -19,7 +19,7 @@ from . import text
 from .text import SPACE
 
 DISK_ITEM_ID = ITEMS[DISK_ITEM].id
-GOAL_OPEN_NOTICE = ("Goal: ", "Ouroboros trip open", "")
+GOAL_OPEN_NOTICE = ("[AP] Goal: ", "Ouroboros trip open", "")
 LEVEL_PROGRESSION, LEVEL_USEFUL, LEVEL_REST = 1, 2, 3
 OWN_ITEM_LEVELS = {
     item.id: {PROGRESSION: LEVEL_PROGRESSION, USEFUL: LEVEL_USEFUL}.get(item.classification, LEVEL_REST)
@@ -71,7 +71,7 @@ def queue_sent_notices(client: MMZXAClient, ctx: BizHawkClientContext, newly: se
         except Exception:
             item = str(info.item)
         who = ctx.player_names.get(info.player, str(info.player))
-        client.notify_queue.append(_notify_bytes("Sent ", item, " to " + who, client.notify_style))
+        client.notify_queue.append(_notify_bytes("[AP] Sent ", item, " to " + who, client.notify_style))
 
 
 def queue_received_notices(client: MMZXAClient, ctx: BizHawkClientContext) -> None:
@@ -91,12 +91,12 @@ def queue_received_notices(client: MMZXAClient, ctx: BizHawkClientContext) -> No
             goal_open = got == client.required_disks
         if notif_lvl != 0 and _received_level(item) <= notif_lvl and len(client.notify_queue) < NOTIFY_QUEUE_MAX:
             try:
-                item = ctx.item_names.lookup_in_game(item.item)
+                item_name = ctx.item_names.lookup_in_game(item.item)
             except Exception:
-                item = str(item.item)
+                item_name = str(item.item)
             if item.player != ctx.slot:
                 tail += " from " + ctx.player_names.get(item.player, str(item.player))
-            client.notify_queue.append(_notify_bytes("Got ", item, tail, client.notify_style))
+            client.notify_queue.append(_notify_bytes("[AP] Got ", item_name, tail, client.notify_style))
         if goal_open:
             client.notify_queue.append(_notify_bytes(*GOAL_OPEN_NOTICE, client.notify_style))
 
