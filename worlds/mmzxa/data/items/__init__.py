@@ -1,4 +1,5 @@
 from ..model import ItemData
+from .chips import CHIPS
 from .filler import FILLERS
 from .forms import FORMS, HUMAN_FORMS
 from .goal import GOAL_ITEMS
@@ -13,6 +14,7 @@ ITEMS: dict[str, ItemData] = {
     **WARP_POINT_ITEMS,
     **KEYS,
     **UPGRADES,
+    **CHIPS,
     **GOAL_ITEMS,
     **FILLERS,
 }

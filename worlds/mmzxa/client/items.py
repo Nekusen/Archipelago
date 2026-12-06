@@ -26,7 +26,7 @@ from ..data.addresses import (
 )
 from ..data.doors import TRAIN_REPAIRED_FLAG
 from ..data.forms import ALL_FORMS, HUMAN_FORM_ID
-from ..data.items import FILLERS, FORMS, ITEMS, KEYS
+from ..data.items import CHIPS, FILLERS, FORMS, ITEMS, KEYS
 from ..data.model import E_CRYSTALS, ENERGY_REFILL, EXTRA_LIFE, MISSION_DONE, WEAPON_REFILL
 from ..data.rooms import ROOMS, TRANSPORT_ALWAYS
 from ..rom.upgrades import WEAPON_ENERGY_UPS_SHIFT
@@ -51,6 +51,7 @@ async def sync_items(client: MMZXAClient, ctx: BizHawkClientContext, tick_view: 
     await _sync_max_hp(client, ctx, tick_view)
     await _sync_sub_tanks(client, ctx, tick_view)
     await _sync_weapon_energy_ups(client, ctx, tick_view)
+    await _sync_chips(client, ctx, tick_view)
     await _grant_consumables(client, ctx, tick_view)
 
 
@@ -153,6 +154,17 @@ async def _sync_weapon_energy_ups(client: MMZXAClient, ctx: BizHawkClientContext
     for state in copies:
         state.biometal_ups = wanted
     await commit(ctx, [tick_view.guard], *copies)
+
+
+async def _sync_chips(client: MMZXAClient, ctx: BizHawkClientContext, tick_view: TickView) -> None:
+    received = set(received_names(ctx))
+    live, checkpoint = await load(ctx, *SaveBlock.requests())
+    owned = {name for name, key in CHIPS.items() if name in received}
+    set_flags = [key.flag for name, key in CHIPS.items() if name in owned]
+    clear_flags = [key.flag for name, key in CHIPS.items() if name not in owned]
+    for block in (live, checkpoint):
+        block.set_flags(set_flags, clear_flags)
+    await commit(ctx, [tick_view.guard], live, checkpoint)
 
 
 async def _grant_consumables(client: MMZXAClient, ctx: BizHawkClientContext, tick_view: TickView) -> None:

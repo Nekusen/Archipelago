@@ -73,6 +73,14 @@ class UpgradeItem(ItemData):
 
 
 @dataclass(frozen=True, kw_only=True)
+class ChipItem(ItemData):
+    """A chip of the Item menu; its flag lists it switched off, and the player chooses to equip it."""
+
+    flag: int
+    classification: ClassVar[str] = USEFUL
+
+
+@dataclass(frozen=True, kw_only=True)
 class GoalItem(ItemData):
     """The item the goal requirement counts. The options decide how many the pool has of it."""
 

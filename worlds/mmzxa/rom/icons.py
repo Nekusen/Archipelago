@@ -58,6 +58,19 @@ ICONS = [
     ("Red Card Key", ("frame", 479, 1, 1)),
     ("Green Card Key", ("frame", 479, 2, 1)),
     ("Init. Key", ("frame", 479, 3, 2)),
+    # the chips as the Item menu lists them switched off, the way the client hands them over
+    ("Absorber", ("anim", 481, 0, None, 0)),
+    ("Eraser", ("anim", 481, 1, None, 0)),
+    ("Featherweight", ("anim", 481, 2, None, 0)),
+    ("Extender", ("anim", 481, 3, None, 0)),
+    ("Ice Boots", ("anim", 481, 4, None, 0)),
+    ("Wind Boots", ("anim", 481, 5, None, 0)),
+    ("Frog", ("anim", 481, 6, None, 0)),
+    ("Warrior Helmet", ("anim", 481, 7, None, 0)),
+    ("Soccer Ball", ("anim", 481, 8, None, 0)),
+    ("Magic Pumpkin", ("anim", 481, 9, None, 0)),
+    ("Demon Buster", ("anim", 481, 10, None, 0)),
+    ("Baby Doll", ("anim", 481, 11, None, 0)),
 ]
 ICON_NAMES = [name for name, _ in ICONS]
 # The code the pickup table holds for each icon: its animation plus one, so zero means none

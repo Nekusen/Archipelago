@@ -1,5 +1,34 @@
 {
  "checks": {
+  "Arctic Ice Floe 1: Disk E-22": {
+   "note": "",
+   "req": {
+    "normal": [
+     [
+      "MEGAMAN"
+     ],
+     [
+      "CHRONOFORCE"
+     ],
+     [
+      "VULTURON"
+     ],
+     [
+      "ARGOYLE"
+     ],
+     [
+      "HEDGESHOCK"
+     ],
+     [
+      "BUCKFIRE"
+     ],
+     [
+      "ROSPARK"
+     ]
+    ]
+   },
+   "unsure": false
+  },
   "Arctic Ice Floe 1: Disk E-25": {
    "note": "",
    "req": {
@@ -383,35 +412,6 @@
     "normal": [
      [
       "BOSS_VULTURON"
-     ]
-    ]
-   },
-   "unsure": false
-  },
-  "Arctic Ice Floe 1: Disk E-22": {
-   "note": "",
-   "req": {
-    "normal": [
-     [
-      "MEGAMAN"
-     ],
-     [
-      "CHRONOFORCE"
-     ],
-     [
-      "VULTURON"
-     ],
-     [
-      "ARGOYLE"
-     ],
-     [
-      "HEDGESHOCK"
-     ],
-     [
-      "BUCKFIRE"
-     ],
-     [
-      "ROSPARK"
      ]
     ]
    },
@@ -1153,7 +1153,11 @@
      ],
      [
       "HU",
-      "CHRONOFORCE"
+      "FEATHERWEIGHT"
+     ],
+     [
+      "HEDGESHOCK",
+      "FEATHERWEIGHT"
      ]
     ]
    },
@@ -2994,6 +2998,13 @@
   }
  },
  "placed": {
+  "Arctic Ice Floe 1: Disk E-22": {
+   "pos": [
+    2701,
+    754
+   ],
+   "room": "e01"
+  },
   "Defeat Aeolus": {
    "pos": [
     856,
@@ -3105,13 +3116,6 @@
     675
    ],
    "room": "l04"
-  },
-  "Arctic Ice Floe 1: Disk E-22": {
-   "pos": [
-    2701,
-    754
-   ],
-   "room": "e01"
   },
   "Mission - Crash Site (Ice Floe)": {
    "pos": [

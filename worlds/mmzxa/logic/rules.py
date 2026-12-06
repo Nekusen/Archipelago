@@ -41,7 +41,7 @@ GATE_477 = Has("Green Card Key")   # the Green Card Key item; in the game, the r
 # Errors of the document the rules were generated from; the world refuses to generate while there are any
 ERRORS = []
 # Useful items the rules count, which the world promotes to progression
-COUNTED_ITEMS = []
+COUNTED_ITEMS = ["Featherweight"]
 # Boss id -> the region its requirement guards: its tagged arena, or where its atom sits
 BOSS_ARENAS = {
     "aeolus": "k04/region-2",
@@ -1273,7 +1273,8 @@ ENTRANCES["g02 door (1824,688)"] = Edge("g02/region-5", "g02/section-1", True_()
 LOCATIONS["Oil Field 2: 1-Up (2)"] = Spot(
     "g02/region-5", Has("Queenbee") | Has("Buckfire") | Has("Model H") & Has("Model P"))
 LOCATIONS["Oil Field 2: Disk E-19"] = Spot(
-    "g02/region-5", Has("Hedgeshock") & Has("Chronoforce") | HU & Has("Chronoforce"))   # Add lightweight chip to logic
+    "g02/region-5", Has("Hedgeshock") & Has("Chronoforce") | HU & Has("Featherweight") | Has("Hedgeshock")
+    & Has("Featherweight"))   # Add lightweight chip to logic
 LOCATIONS["Oil Field 2: E-Crystal L (3)"] = Spot("g02/region-5", BREAKER)
 LOCATIONS["Oil Field 2: Energy Capsule L"] = Spot("g02/region-5", BREAKER)
 LOCATIONS["Oil Field 2: Weapon Energy L"] = Spot("g02/region-5", BREAKER)

@@ -9,7 +9,7 @@ and remembers a pickup with no client attached.
 
 import struct
 
-from ..data.items import FORMS, ITEMS, KEYS
+from ..data.items import CHIPS, FORMS, ITEMS, KEYS
 from ..data.locations import LOCATIONS, PICKUPS
 from ..data.rooms import ROOMS
 from . import asm_data
@@ -57,10 +57,10 @@ PICKUP_SLOTS: dict[str, int] = {
 }
 assert len(PICKUP_SLOTS) <= min(MAX_SLOTS, 1 << ENTRY_SLOT_BITS)
 
-# Items with their own sprite in the AP graphics set: the forms and the keys by their name, the
-# upgrades and the goal's Secret Disk as the pickup of the game they stand for. Any other item
-# is drawn as the Archipelago logo of its classification, like an item of another world.
-ICON_BY_ITEM: dict[str, str] = {name: name for name in (*FORMS, *KEYS) if name in ICON_CODES}
+# Items with their own sprite in the AP graphics set: the forms, the keys and the chips by their
+# name, the upgrades and the goal's Secret Disk as the pickup of the game they stand for. Any other
+# item is drawn as the Archipelago logo of its classification, like an item of another world.
+ICON_BY_ITEM: dict[str, str] = {name: name for name in (*FORMS, *KEYS, *CHIPS) if name in ICON_CODES}
 ICON_BY_ITEM |= {
     "Life Up": "life_up",
     "Sub Tank": "sub_tank",

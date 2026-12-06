@@ -100,8 +100,6 @@ def apply_code_patches(
     upgrades.patch_life_ups(arm9)
     upgrades.patch_sub_tanks(arm9)
     upgrades.patch_weapon_energy_ups(arm9)
-    if skip_cutscenes:
-        cutscenes.patch_skip_cutscenes(arm9)
     story.patch_lift(arm9)
     table.patch_pickup_table(arm9, pickup_table if pickup_table is not None else table.build_table({}))
     # the caves of what follows live in the table section

@@ -48,7 +48,22 @@ KEY_ITEM = {
     "INIT_KEY": "Init. Key",
     "TRAIN_REPAIR": "Train Repair",
 }
-ATOM_ITEM = {**FORM_ITEM, **KEY_ITEM}
+# The chips of the Item menu: useful items, so a rule that asks for one makes it progression
+CHIP_ITEM = {
+    "ABSORBER": "Absorber",
+    "ERASER": "Eraser",
+    "FEATHERWEIGHT": "Featherweight",
+    "EXTENDER": "Extender",
+    "ICE_BOOTS": "Ice Boots",
+    "WIND_BOOTS": "Wind Boots",
+    "FROG": "Frog",
+    "WARRIOR_HELMET": "Warrior Helmet",
+    "SOCCER_BALL": "Soccer Ball",
+    "MAGIC_PUMPKIN": "Magic Pumpkin",
+    "DEMON_BUSTER": "Demon Buster",
+    "BABY_DOLL": "Baby Doll",
+}
+ATOM_ITEM = {**FORM_ITEM, **KEY_ITEM, **CHIP_ITEM}
 # The goal requirement of the player's YAML: so many Secret Disk items
 GOAL_ATOM = "GOAL"
 DISK_ITEM = "Secret Disk"
@@ -258,6 +273,8 @@ def atom_catalog(exclude=(), gates=()):
         out.append({"id": "MISSIONS>=%d" % n, "group": "mission", "label": "Missions cleared x%d" % n})
     for atom, item in KEY_ITEM.items():
         out.append({"id": atom, "group": "key", "label": item})
+    for atom, item in CHIP_ITEM.items():
+        out.append({"id": atom, "group": "chip", "label": item + " (chip, made progression if a rule asks for it)"})
     for atom in CHARACTER_ATOMS:
         out.append({"id": atom, "group": "character", "label": "Playing as %s" % atom.capitalize()})
     out.append({"id": GOAL_ATOM, "group": "gate", "label": "Goal requirement met (the player's YAML)"})
@@ -506,6 +523,8 @@ def progression_items(atoms):
     """
     used = set()
     for a in atoms:
+        if a in CHIP_ITEM:
+            used.add(CHIP_ITEM[a])
         m = _COUNT_RE.match(a)
         if m and m.group(1) in COUNT_ATOMS:
             used.add(COUNT_ATOMS[m.group(1)][0])

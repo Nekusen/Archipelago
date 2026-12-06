@@ -7,7 +7,7 @@ from Options import OptionError
 
 from .constants import GAME_NAME
 from .data.forms import HUMAN_FORM_ID
-from .data.items import AREA_ACCESS_ITEMS, FILLERS, FORMS, HUMAN_FORMS, ITEMS, KEYS, UPGRADES, WARP_POINT_ITEMS
+from .data.items import AREA_ACCESS_ITEMS, CHIPS, FILLERS, FORMS, HUMAN_FORMS, ITEMS, KEYS, UPGRADES, WARP_POINT_ITEMS
 from .data.model import FILLER, PROGRESSION, USEFUL
 from .logic import rules
 from .logic.document import DISK_ITEM
@@ -31,6 +31,7 @@ ITEM_GROUPS = {
     "Area Access": set(AREA_ACCESS_ITEMS),
     "Keys": set(KEYS),
     "Upgrades": set(UPGRADES),
+    "Chips": set(CHIPS),
     "Filler": set(FILLERS),
 }
 
@@ -90,6 +91,7 @@ def _get_world_items(world: MMZXAWorld, starting_items: list[str]) -> list[str]:
         *_get_keys_items(world),
         *_get_upgrades_items(world),
         *_get_warp_items(world),
+        *_get_chip_items(world),
     ]
     for item in starting_items:
         world_items.remove(item)
@@ -117,6 +119,10 @@ def _get_upgrades_items(world: MMZXAWorld) -> list[str]:
 
 def _get_warp_items(world: MMZXAWorld) -> list[str]:
     return WARP_POINT_ITEMS if world.options.warpsanity else AREA_ACCESS_ITEMS
+
+
+def _get_chip_items(world: MMZXAWorld) -> list[str]:
+    return list(CHIPS.keys())
 
 
 def create_item_with_correct_classification(world: MMZXAWorld, name: str) -> MMZXAItem:

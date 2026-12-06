@@ -465,7 +465,9 @@
   "vent_aile": "m02/region-2",
   "vulturon": "l04/region-3"
  },
- "counted_items": [],
+ "counted_items": [
+  "Featherweight"
+ ],
  "rooms": {
   "a01": {
    "label": "Mysterious Lab 1",
@@ -12310,7 +12312,32 @@
           "options": [],
           "filtered_resolution": false,
           "args": {
-           "item_name": "Chronoforce",
+           "item_name": "Featherweight",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Featherweight",
            "count": 1
           }
          }
