@@ -103,7 +103,9 @@ OUROBOROS_TRIP_TAKEN = 3
 # so a reloaded older save grants its consumables again
 CLIENT_STATE = 0x0212133C
 CLIENT_STATE_MAGIC = b"APZA"
-CLIENT_STATE_LEN = 8  # magic, u16 consumables applied, u8 Biometal Upgrades, u8 reserved
+CLIENT_STATE_LEN = 0x18
+MISSIONS_CLOSED = 0x02121350 # Address where we store the mission's state in the save file
+
 MAX_UPGRADES = 4  # of each kind: Life Ups, Sub Tanks, Biometal Upgrades
 # the patched instruction the client looks for, to tell a ROM patched without the code patches
 ROM_PATCH_CHECK_RAM, _, ROM_PATCH_CHECK_BYTES = SUB_TANK_PATCH[0]

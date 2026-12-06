@@ -12,6 +12,7 @@ from worlds._bizhawk.client import BizHawkClient
 from .. import rom
 from ..constants import GAME_NAME
 from ..data.addresses import (
+    CLIENT_STATE,
     LIVE_BLOCK,
     NOTIFY_LEVELS,
     NOTIFY_STYLES,
@@ -30,7 +31,7 @@ from ..data.items import AREA_ACCESS_ITEMS, WARP_POINT_ITEMS
 from ..data.rooms import ROOMS
 from . import checks, deathlink, goal_line, items, missions, notices, pickups, tracker, warps
 from .commands import COMMANDS
-from .layouts import SaveBlock, Snapshot
+from .layouts import ClientState, SaveBlock, Snapshot
 from .structs import load
 from .tickview import TickView
 
@@ -108,9 +109,11 @@ class MMZXAClient(BizHawkClient):
             if not self._in_play(tick_view):
                 return
             await self._run_isolated("position", tracker.send_position(self, ctx, tick_view))
-            block, snapshot = await load(ctx, (SaveBlock, LIVE_BLOCK), (Snapshot, PLAYER_SNAPSHOT))
+            block, snapshot, client_state = await load(
+                ctx, (SaveBlock, LIVE_BLOCK), (Snapshot, PLAYER_SNAPSHOT), (ClientState, CLIENT_STATE)
+            )
             await self._run_isolated("pickup state", pickups.sync_pickup_state(self, ctx))
-            await self._run_isolated("checks", checks.sync_locations(self, ctx, block, snapshot))
+            await self._run_isolated("checks", checks.sync_locations(self, ctx, block, snapshot, client_state))
             if self.warpsanity:
                 await self._run_isolated("warps bought", warps.sync_warp_points(ctx, tick_view))
             await self._run_isolated("missions", missions.sync_mission_state(self, ctx, tick_view))

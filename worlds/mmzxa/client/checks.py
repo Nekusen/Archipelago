@@ -11,7 +11,7 @@ from ..data.locations import BOSSES, DISKS, MISSIONS, UPGRADES
 from ..data.model import LIFE_UP, SUB_TANK, WEAPON_ENERGY_UP
 from ..rom.upgrades import SUB_TANK_COLLECTED_SHIFT
 from . import notices, pickups
-from .layouts import SaveBlock, Snapshot
+from .layouts import ClientState, SaveBlock, Snapshot
 from .structs import Field
 from .warps import WARP_FLAGS
 
@@ -43,8 +43,10 @@ MISSION_CHECKS: dict[int, tuple[int, int]] = {
 }
 
 
-async def sync_locations(client: MMZXAClient, ctx: BizHawkClientContext, block: SaveBlock, snapshot: Snapshot) -> None:
-    found = _get_game_cleared_locations(block, snapshot) & set(ctx.server_locations)
+async def sync_locations(
+    client: MMZXAClient, ctx: BizHawkClientContext, block: SaveBlock, snapshot: Snapshot, client_state: ClientState
+) -> None:
+    found = _get_game_cleared_locations(block, snapshot, client_state) & set(ctx.server_locations)
     found |= await pickups.get_collected_pickups(ctx)
     missing = found - set(ctx.checked_locations)
     if not missing:
@@ -60,14 +62,18 @@ async def sync_locations(client: MMZXAClient, ctx: BizHawkClientContext, block: 
             client.locations_notified |= new
 
 
-def _get_game_cleared_locations(block: SaveBlock, snapshot: Snapshot) -> set[int]:
+def _get_game_cleared_locations(block: SaveBlock, snapshot: Snapshot, client_state: ClientState) -> set[int]:
     """Ids of the locations the save block and the player's snapshot show as done."""
     # Save Block flags -> Disks + Bosses defeated + Warps + Biometal Upgrades
     found = {location for location, flag in FLAG_CHECKS.items() if block.flag(flag)}
     # Snapshot flags -> LifeUps + Subtanks
     found |= {location for location, (field, bit) in SNAPSHOT_CHECKS.items() if snapshot.get(field) & (1 << bit)}
     # Mission cleared flags
-    found |= {location for location, (mission, value) in MISSION_CHECKS.items() if block.mission(mission) == value}
+    found |= {
+        location
+        for location, (mission, value) in MISSION_CHECKS.items()
+        if block.mission(mission) == value or client_state.is_mission_closed(mission)
+    }
     return found
 
 

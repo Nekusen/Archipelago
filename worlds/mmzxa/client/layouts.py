@@ -18,6 +18,7 @@ from ..data.addresses import (
     HUMAN_FORM_CELL,
     LIVE_BLOCK,
     MISSION_STATE,
+    MISSIONS_CLOSED,
     PLAYER,
     PLAYER_PTR,
     PLAYER_SNAPSHOT,
@@ -165,4 +166,11 @@ class ClientState(Struct):
     BASES = (CLIENT_STATE, CLIENT_STATE + CHECKPOINT_BLOCK - LIVE_BLOCK)
     magic = Raw(0, 4)
     applied = U16(4)  # consumables already given to this save
-    biometal_ups = U8(WEAPON_ENERGY_UPS_RAM - CLIENT_STATE)  # the byte the patched game counts its upgrades from
+    biometal_ups = U8(WEAPON_ENERGY_UPS_RAM - CLIENT_STATE)
+    missions_closed = U32(MISSIONS_CLOSED - CLIENT_STATE)
+
+    def is_mission_closed(self, mission: int) -> bool:
+        return bool(self.missions_closed & (1 << mission))
+
+    def close_mission(self, mission: int) -> None:
+        self.missions_closed |= 1 << mission

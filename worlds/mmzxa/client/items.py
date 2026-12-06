@@ -27,7 +27,6 @@ from ..data.addresses import (
 from ..data.doors import TRAIN_REPAIRED_FLAG
 from ..data.forms import ALL_FORMS, HUMAN_FORM_ID
 from ..data.items import FILLERS, FORMS, ITEMS, KEYS
-from ..data.locations import MISSIONS
 from ..data.model import E_CRYSTALS, ENERGY_REFILL, EXTRA_LIFE, MISSION_DONE, WEAPON_REFILL
 from ..data.rooms import ROOMS, TRANSPORT_ALWAYS
 from ..rom.upgrades import WEAPON_ENERGY_UPS_SHIFT
@@ -41,7 +40,6 @@ if TYPE_CHECKING:
     from .bizhawk_client import MMZXAClient
 
 ITEM_BY_ID = {item.id: name for name, item in ITEMS.items()}
-MISSION_LOCATION_ID = {mission.mission: mission.id for mission in MISSIONS.values()}
 FORM_BY_DNA = {form.dna: form for form in ALL_FORMS}
 HUB_LEVELS = [ROOMS[room].level for room in TRANSPORT_ALWAYS]
 
