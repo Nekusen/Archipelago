@@ -205,6 +205,52 @@
    },
    "unsure": false
   },
+  "Bio Lab 2: Disk E-11": {
+   "note": "",
+   "req": {
+    "normal": [
+     [
+      "HU"
+     ],
+     [
+      "HEDGESHOCK",
+      "CHRONOFORCE"
+     ],
+     [
+      "HEDGESHOCK",
+      "QUEENBEE"
+     ],
+     [
+      "HEDGESHOCK",
+      "L"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "Bio Lab 2: Weapon Energy L (6)": {
+   "note": "",
+   "req": {
+    "normal": [
+     [
+      "HU"
+     ],
+     [
+      "HEDGESHOCK",
+      "CHRONOFORCE"
+     ],
+     [
+      "HEDGESHOCK",
+      "QUEENBEE"
+     ],
+     [
+      "HEDGESHOCK",
+      "L"
+     ]
+    ]
+   },
+   "unsure": false
+  },
   "Control Center 1: Disk E-33": {
    "note": "",
    "req": {
@@ -1158,6 +1204,17 @@
      [
       "HEDGESHOCK",
       "FEATHERWEIGHT"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "Oil Field 2: Disk E-28": {
+   "note": "",
+   "req": {
+    "normal": [
+     [
+      "ARGOYLE"
      ]
     ]
    },
@@ -17661,7 +17718,16 @@
         "HU"
        ],
        [
-        "HEDGESHOCK"
+        "HEDGESHOCK",
+        "CHRONOFORCE"
+       ],
+       [
+        "HEDGESHOCK",
+        "QUEENBEE"
+       ],
+       [
+        "HEDGESHOCK",
+        "L"
        ]
       ]
      },

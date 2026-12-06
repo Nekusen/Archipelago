@@ -1285,7 +1285,7 @@ LOCATIONS["Oil Field 2: Biometal Upgrade"] = Spot("g02/region-6", True_())
 # region Region 7
 ENTRANCES["g02: region-7 -> region-6"] = Edge("g02/region-7", "g02/region-6", CLIMB)   # conn -> Region 6
 ENTRANCES["g02 door (4224,1120)"] = Edge("g02/region-7", "g02/section-3", True_())   # internal -> Section 3
-LOCATIONS["Oil Field 2: Disk E-28"] = Spot("g02/region-7", True_())
+LOCATIONS["Oil Field 2: Disk E-28"] = Spot("g02/region-7", Has("Argoyle & Ugoyle"))
 # region Region 8
 ENTRANCES["g02: region-8 -> region-5"] = Edge("g02/region-8", "g02/region-5", Has("Queenbee") | Has("Vulturon"))   # conn -> Region 5
 ENTRANCES["g02: region-8 -> region-9"] = Edge("g02/region-8", "g02/region-9", BossRequirement("desert_aspis"))   # conn -> Region 9
@@ -2362,11 +2362,17 @@ LOCATIONS["Bio Lab 2: Weapon Energy L (3)"] = Spot("o02/region-3", True_())
 LOCATIONS["Bio Lab 2: Weapon Energy L (4)"] = Spot("o02/region-3", True_())
 LOCATIONS["Bio Lab 2: Weapon Energy L (5)"] = Spot("o02/region-3", True_())
 # region Region 4
-ENTRANCES["o02: region-4 -> region-7"] = Edge("o02/region-4", "o02/region-7", HU | Has("Hedgeshock"))   # conn -> Region 7
+ENTRANCES["o02: region-4 -> region-7"] = Edge(
+    "o02/region-4", "o02/region-7", HU | Has("Hedgeshock") & Has("Chronoforce") | Has("Hedgeshock") & Has("Queenbee")
+    | Has("Hedgeshock") & Has("Model L"))   # conn -> Region 7
 LOCATIONS["Bio Lab 2: 1-Up"] = Spot("o02/region-4", True_())
-LOCATIONS["Bio Lab 2: Disk E-11"] = Spot("o02/region-4", True_())
+LOCATIONS["Bio Lab 2: Disk E-11"] = Spot(
+    "o02/region-4", HU | Has("Hedgeshock") & Has("Chronoforce") | Has("Hedgeshock") & Has("Queenbee")
+    | Has("Hedgeshock") & Has("Model L"))
 LOCATIONS["Bio Lab 2: Energy Capsule L"] = Spot("o02/region-4", True_())
-LOCATIONS["Bio Lab 2: Weapon Energy L (6)"] = Spot("o02/region-4", True_())
+LOCATIONS["Bio Lab 2: Weapon Energy L (6)"] = Spot(
+    "o02/region-4", HU | Has("Hedgeshock") & Has("Chronoforce") | Has("Hedgeshock") & Has("Queenbee")
+    | Has("Hedgeshock") & Has("Model L"))
 # region Region 5
 ENTRANCES["o02: region-5 -> region-4"] = Edge(
     "o02/region-5", "o02/region-4", HU & Has("Queenbee") | Has("Hedgeshock") & Has("Queenbee"))   # conn -> Region 4

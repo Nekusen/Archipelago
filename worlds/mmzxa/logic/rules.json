@@ -12349,10 +12349,13 @@
     "Oil Field 2: Disk E-28": {
      "region": "g02/region-7",
      "rule": {
-      "rule": "True_",
+      "rule": "Has",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "args": {
+       "item_name": "Argoyle & Ugoyle",
+       "count": 1
+      }
      }
     },
     "Oil Field 2: Disk M-10": {
@@ -28313,13 +28316,79 @@
         ]
        },
        {
-        "rule": "Has",
+        "rule": "And",
         "options": [],
         "filtered_resolution": false,
-        "args": {
-         "item_name": "Hedgeshock",
-         "count": 1
-        }
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Chronoforce",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Queenbee",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model L",
+           "count": 1
+          }
+         }
+        ]
        }
       ]
      }
@@ -28378,10 +28447,123 @@
     "Bio Lab 2: Disk E-11": {
      "region": "o02/region-4",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "Or",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Re",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 1,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Hu",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Chronoforce",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Queenbee",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model L",
+           "count": 1
+          }
+         }
+        ]
+       }
+      ]
      }
     },
     "Bio Lab 2: Disk E-14": {
@@ -28580,10 +28762,123 @@
     "Bio Lab 2: Weapon Energy L (6)": {
      "region": "o02/region-4",
      "rule": {
-      "rule": "True_",
+      "rule": "Or",
       "options": [],
       "filtered_resolution": false,
-      "args": {}
+      "children": [
+       {
+        "rule": "Or",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Re",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 1,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Hu",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Chronoforce",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Queenbee",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Hedgeshock",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model L",
+           "count": 1
+          }
+         }
+        ]
+       }
+      ]
      }
     }
    }
