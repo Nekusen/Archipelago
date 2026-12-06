@@ -20,11 +20,12 @@ logger = logging.getLogger("Client")
 
 async def detect_death(client: MMZXAClient, ctx: BizHawkClientContext, tick_view: TickView) -> None:
     """Detects if the player died, and sends a deathlink if they did, unless the client caused it."""
-    lives = tick_view.lives if tick_view.loaded else None
+    lives = tick_view.lives if tick_view.lives_settled else None
     life_lost = client.prev_lives is not None and lives is not None and lives < client.prev_lives
-    counted = client.prev_deaths is not None and tick_view.deaths > client.prev_deaths
+    game_over = client.prev_lives is not None and tick_view.game_over
+    counted = client.prev_deaths is not None and tick_view.deaths > client.prev_deaths and tick_view.loaded
     client.prev_deaths = tick_view.deaths
-    if life_lost or counted:
+    if life_lost or game_over or counted:
         if client.death_induced:
             client.death_induced = False
         else:

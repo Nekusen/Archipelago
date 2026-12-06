@@ -14,6 +14,7 @@ from ..data.addresses import (
     DNA_LIST_LEN,
     FORM_CURRENT,
     FORM_REQUEST,
+    FRONT_END_MODE,
     HUMAN_FORM_CELL,
     LIVE_BLOCK,
     MISSION_STATE,
@@ -66,6 +67,15 @@ class Session(Struct):
     state = U32(0)
     companions = Raw(4, 8)
 
+    @property
+    def mode(self) -> int:
+        return self.state & 0xFF
+
+    @property
+    def phase(self) -> int:
+        """Of the game's mode: new game, start, respawn, play, death..."""
+        return self.state >> 8 & 0xFF
+
 
 class TransformRequest(Struct):
     """Writing a form id here transforms the player."""
@@ -73,6 +83,14 @@ class TransformRequest(Struct):
     SIZE = 4
     BASES = (FORM_REQUEST,)
     form = U32(0)
+
+
+class FrontEnd(Struct):
+    """The title's own state: whether the game on screen is the player's or one of its demos."""
+
+    SIZE = 1
+    BASES = (FRONT_END_MODE,)
+    mode = U8(0)
 
 
 class PlayerPointer(Struct):

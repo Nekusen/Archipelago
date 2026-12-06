@@ -32,6 +32,10 @@ SESSION_STATE = 0x02177328
 STATE_INGAME = 0x500  # gameplay and cutscenes; level loads and menus use other values
 STATE_DEATH = 0x900  # takes a life and reloads from the checkpoint, as any death does
 STATE_LOAD_LEVEL = 0x300  # reloads the level the checkpoint record names, at the position it holds
+# The state word's first two bytes: the session's mode and, in the game's mode, its phase
+SESSION_MODE_GAME = 0
+SESSION_MODE_GAME_OVER = 7
+GAME_SETUP_PHASES = (0, 1, 2)
 # The level's tile animations: 24 slots the loader fills and a respawn empties before it asks for
 # the reload. Asked for by the state word alone, the reload runs one more animation tick on the
 # stale slots, a DMA of negative size, and the game never comes back.
@@ -39,6 +43,10 @@ TILE_ANIM_SLOTS = 0x02112A64
 TILE_ANIM_SLOTS_LEN = 96
 SCENE_SCRIPT_FLAGS = 0x0210BB7E  # bit 0: a scene script (cutscene, boss intro) is running
 SCENE_SCRIPT_RUNNING = 0x01
+
+# The title plays its opening and demos as games of its own, with the same player and state word
+FRONT_END_MODE = 0x0218AD98
+FRONT_END_IN_GAME = 6
 
 # Player entity
 PLAYER_PTR = 0x02125F20  # points at PLAYER once a game is loaded
