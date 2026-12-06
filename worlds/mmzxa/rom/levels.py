@@ -11,7 +11,7 @@ import hashlib
 import struct
 
 from ..apnds import lz
-from . import nds
+from . import nds, lz10
 
 CAMP2_FILE_ID = 154  # d02.bin
 CAMP2_SHA256 = "4e7254d6f0116a41df37efcaf1124e2957bf6d52057fab43057cd05530083038"
@@ -95,7 +95,7 @@ def unpack_section(flags: int, section: bytes) -> bytes:
 
 
 def pack_section(flags: int, section: bytes) -> bytes:
-    return lz.compress(section) if flags & LEVEL_LZ10 else section
+    return lz10.compress(section) if flags & LEVEL_LZ10 else section
 
 
 class Level:

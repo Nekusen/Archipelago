@@ -1,37 +1,19 @@
-"""Patches around the cutscenes: START skips any scene, and scripted walks finish with any form."""
+"""Patches around the cutscenes: START skips a scene the first time too, and scripted walks finish with any form."""
 
 from . import asm_data
 from .arm9 import Arm9, write_blocks
 from .overlays import patch_overlay
 from .table import CAVES_END, PICKUP_TABLE_ADDR
 
-# Every scene script is launched by one routine, which marks it as running; marked skippable too,
-# START ends it and the game still runs what it would have done. The START reader wanted the
-# skippable bit alone and so reloaded the room after a scene had ended: it now wants the running bit too.
+# The game lets START skip the part of a scene it marks as skippable, once that scene has been seen
 SKIP_CUTSCENES_PATCH = asm_data.SKIP_CUTSCENES_HOOKS
+(SKIP_CUTSCENES_CAVE_RAM, SKIP_CUTSCENES_CAVE), = asm_data.SKIP_CUTSCENES_CAVES
 
 
 def patch_skip_cutscenes(arm9: Arm9) -> None:
-    """Make every cutscene and dialogue skippable with START, while it runs."""
-    write_blocks(arm9, SKIP_CUTSCENES_PATCH)
-
-
-# A skipped scene ends at once and nothing past the skip point runs: a boss victory skipped with
-# START left every door of Train 1 shut, as the scene clears the door-shutting flags late. The
-# skip now applies the flag records the script still had ahead before ending the scene.
-SKIP_FLAGS_PATCH = asm_data.SKIP_FLAGS_HOOKS
-((SKIP_FLAGS_CAVE_RAM, SKIP_FLAGS_CAVE),) = asm_data.SKIP_FLAGS_CAVES
-
-
-def skip_flags_sites() -> list[tuple[int, bytes, bytes]]:
-    """(RAM, vanilla, patched) of the two hooks of the START reader."""
-    return list(SKIP_FLAGS_PATCH)
-
-
-def patch_skip_flags(arm9: Arm9) -> None:
-    """Make a skipped scene leave the game flags it would have set or cleared."""
-    assert SKIP_FLAGS_CAVE_RAM + len(SKIP_FLAGS_CAVE) <= PICKUP_TABLE_ADDR + CAVES_END
-    write_blocks(arm9, SKIP_FLAGS_PATCH, asm_data.SKIP_FLAGS_CAVES)
+    """Let START skip every scene the game makes skippable, seen before or not."""
+    assert SKIP_CUTSCENES_CAVE_RAM + len(SKIP_CUTSCENES_CAVE) <= PICKUP_TABLE_ADDR + CAVES_END
+    write_blocks(arm9, SKIP_CUTSCENES_PATCH, asm_data.SKIP_CUTSCENES_CAVES)
 
 
 # A scene walks the player to a point by holding a direction on its own pad; only the human form
@@ -61,11 +43,7 @@ def patch_scene_walks(arm9: Arm9) -> None:
 TRAIN_SCENE_OVERLAY = 77
 TRAIN_SCENE_PATCH = [
     # (RAM, vanilla, patched)
-    (
-        0x021BFDA4,
-        bytes.fromhex("010100005a000000"),
-        bytes.fromhex("1a0d000000000000"),
-    ),  # wait 90 -> transform to form 0
+    (0x021BFDA4, bytes.fromhex("010100005a000000"), bytes.fromhex("1a0d000000000000")),
 ]
 
 

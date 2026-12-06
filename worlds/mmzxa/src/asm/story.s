@@ -109,3 +109,62 @@ armed:  movs    r0, #0                  @ the state the game adds 2 to
         bx      r1
 quest:  bx      lr
         .pool
+
+        @ patch: train_sets
+
+        .org    0x020FCFC0
+@ The table of sprite set lists by level, entry 8: Train 3.
+@ was:  .word   0x021BEA40              @ the vanilla list, in the room's overlay
+        .word   train_3_sets
+
+        .org    0x021BF9F4
+@ overlay: 79
+@ Data, not code: after the door's template, the vanilla list of Train 3 and set 139. An entry is
+@ the set, the set it is filed under, a group, a variant (0xFF any), the VRAM registration (0:
+@ blocks in RAM only, the doors draw through a shared slot) and a zero.
+train_3_sets:
+        .hword  5, 5
+        .byte   0, 0, 3, 0
+        .hword  30, 30
+        .byte   0, 0, 3, 0
+        .hword  31, 31
+        .byte   0, 0, 2, 0
+        .hword  34, 34
+        .byte   0, 0, 2, 0
+        .hword  26, 26
+        .byte   0, 0, 3, 0
+        .hword  46, 46
+        .byte   0, 0, 3, 0
+        .hword  53, 53
+        .byte   0, 0, 3, 0
+        .hword  97, 97
+        .byte   0, 0, 2, 0
+        .hword  108, 108
+        .byte   0, 0xFF, 0, 0
+        .hword  109, 109
+        .byte   0, 0xFF, 0, 0
+        .hword  126, 126
+        .byte   0, 0xFF, 2, 0
+        .hword  127, 127
+        .byte   0, 0xFF, 2, 0
+        .hword  128, 128
+        .byte   0, 0xFF, 2, 0
+        .hword  129, 129
+        .byte   0, 0xFF, 2, 0
+        .hword  131, 131
+        .byte   0, 0xFF, 3, 0
+        .hword  169, 169
+        .byte   0, 0xFF, 2, 0
+        .hword  89, 89
+        .byte   0, 0xFF, 0, 0
+        .hword  266, 266
+        .byte   0, 0xFF, 0, 0
+        .hword  269, 269
+        .byte   0, 0xFF, 0, 0
+        .hword  167, 167
+        .byte   0, 0xFF, 2, 0
+        .hword  139, 139                @ the locked side door
+        .byte   0, 0xFF, 0, 0
+        .hword  0xFFFF, 0xFFFF          @ the end mark
+        .byte   0xFF, 0xFF, 0, 0
+

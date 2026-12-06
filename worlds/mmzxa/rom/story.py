@@ -50,18 +50,27 @@ LEGION_DOOR_TEMPLATE_ORIG = bytes.fromhex("010513008100ffffff000000")  # the sha
 LEGION_DOOR_TEMPLATE = (
     LEGION_DOOR_TEMPLATE_ORIG[:4] + bytes([DOOR_LOCK_MODIFIERS[TRAIN_REPAIRED_FLAG]]) + LEGION_DOOR_TEMPLATE_ORIG[5:]
 )
-TRAIN_3_OVERLAY_SIZE = LEGION_DOOR_TEMPLATE_RAM + DOOR_TEMPLATE_LEN - 0x021BD000
 LEGION_DOOR_PATCH = [
     (LEGION_DOOR_COORD_SLOT_RAM, (12).to_bytes(2, "little"), LEGION_DOOR_TEMPLATE_INDEX.to_bytes(2, "little")),
     (LEGION_DOOR_TEMPLATE_RAM, bytes(DOOR_TEMPLATE_LEN), LEGION_DOOR_TEMPLATE),
 ]
 
+TRAIN_SETS_PATCH = asm_data.TRAIN_SETS_HOOKS
+TRAIN_3_SETS_PATCH = [(ram, bytes(len(code)), code)
+                      for ram, code in one_overlay(asm_data.TRAIN_SETS_OVERLAY_CAVES)[1]]
+TRAIN_3_OVERLAY_RAM = 0x021BD000
+TRAIN_3_OVERLAY_SIZE = max(ram + len(new) for ram, _orig, new in LEGION_DOOR_PATCH + TRAIN_3_SETS_PATCH) - TRAIN_3_OVERLAY_RAM
+
+
 
 def patch_train_gate(rom: bytearray) -> None:
     """Make the train car and the door of Train 3 into Legion HQ wait for the repaired-train flag."""
     patch_overlay(rom, TRAIN_CAR_OVERLAY, TRAIN_CAR_PATCH)
-    patch_overlay(rom, TRAIN_3_OVERLAY, LEGION_DOOR_PATCH, TRAIN_3_OVERLAY_SIZE)
+    # patch_overlay(rom, TRAIN_3_OVERLAY, LEGION_DOOR_PATCH, TRAIN_3_OVERLAY_SIZE)
 
+def patch_train_sets(arm9: Arm9) -> None:
+    """Point Train 3's entry of the set lists at the copy patch_train_gate puts in the room's overlay."""
+    write_blocks(arm9, TRAIN_SETS_PATCH)
 
 # Legion HQ 1 loaded with mission 7 just offered waits for the player at the hall's entrance to
 # play the arrival scene, and Siarnaq's arena is empty until then: a player in from Legion HQ 2

@@ -36,8 +36,14 @@ RUSH_SKIP_OVERLAY_HOOKS = (
 # src/asm/cutscenes.s
 SKIP_CUTSCENES_HOOKS = (
     # (RAM, vanilla, patched)
-    (0x02004C26, bytes.fromhex("0121"), bytes.fromhex("1121")),
-    (0x02001988, bytes.fromhex("10200140002917d0"), bytes.fromhex("11200140112917d1")),
+    (0x020028E4, bytes.fromhex("17d0"), bytes.fromhex("c046")),
+    (0x020047F8, bytes.fromhex("feff0000"), bytes.fromhex("eeff0000")),
+    (0x020019A4, bytes.fromhex("03f082f8"), bytes.fromhex("a1f1fcf9")),
+    (0x020019BC, bytes.fromhex("03f076f8"), bytes.fromhex("a1f1f0f9")),
+)
+SKIP_CUTSCENES_CAVES = (
+    # (RAM, code)
+    (0x021A2DA0, bytes.fromhex("13b5c078ff2801d0daf694ff03bc61f67dfe10bd")),
 )
 SCENE_WALKS_HOOKS = (
     # (RAM, vanilla, patched)
@@ -53,20 +59,6 @@ SCENE_WALKS_CAVES = (
         "07d0e26a0220105e00022866506800026866286e031206bd0c49286e0b689842"
         "0cd1686e4b68984208d18868401c88601e2809d30020886001207047286e0860"
         "686e48600020886000207047d0291a02000000000000000000000000")),
-)
-SKIP_FLAGS_HOOKS = (
-    # (RAM, vanilla, patched)
-    (0x020019A4, bytes.fromhex("03f082f8"), bytes.fromhex("a1f1fcf9")),
-    (0x020019BC, bytes.fromhex("03f076f8"), bytes.fromhex("a1f1f0f9")),
-)
-SKIP_FLAGS_CAVES = (
-    # (RAM, code)
-    (0x021A2DA0, bytes.fromhex(
-        "f3b5214b00210ab40400e26ae5791f4e1f4f1378ff2b06d1002d30d06d1eab00"
-        "e3189a6826e00d2b06d0002b21d15378002b1ed152681de05378002b19d15368"
-        "022b16d3032b14d85088c1080723184001238340705c18437054785c18437854"
-        "1079032805d0705c98437054785c9843785408320099491c0091ff29c9d30abc"
-        "f3bc04bc96461847ad4a0002701212020c8f1702")),
 )
 
 # src/asm/doors.s
@@ -344,6 +336,20 @@ HIGHWAY_VEHICLE_CAVES = (
 HIGHWAY_VEHICLE_OVERLAY_HOOKS = (
     # (overlay, RAM, vanilla, patched)
     (107, 0x021BD906, bytes.fromhex("002952d0"), bytes.fromhex("e5f733fa")),
+)
+TRAIN_SETS_HOOKS = (
+    # (RAM, vanilla, patched)
+    (0x020FCFC0, bytes.fromhex("40ea1b02"), bytes.fromhex("f4f91b02")),
+)
+TRAIN_SETS_OVERLAY_CAVES = (
+    # (overlay, RAM, code)
+    (79, 0x021BF9F4, bytes.fromhex(
+        "05000500000003001e001e00000003001f001f00000002002200220000000200"
+        "1a001a00000003002e002e000000030035003500000003006100610000000200"
+        "6c006c0000ff00006d006d0000ff00007e007e0000ff02007f007f0000ff0200"
+        "8000800000ff02008100810000ff02008300830000ff0300a900a90000ff0200"
+        "5900590000ff00000a010a0100ff00000d010d0100ff0000a700a70000ff0200"
+        "8b008b0000ff0000ffffffffffff0000")),
 )
 
 # src/asm/travel.s
