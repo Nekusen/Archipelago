@@ -113,11 +113,11 @@ def apply_code_patches(
     pickups.patch_refill_cut(arm9)
     ui.patch_goal_line(arm9)
     ui.patch_notify(arm9)
-    doors.patch_scene_locks(arm9)
+    # doors.patch_scene_locks(arm9)
     travel.patch_quick_travel(arm9)
     story.patch_legion_arrival_cave(arm9)
     if skip_cutscenes:
-        cutscenes.patch_skip_flags(arm9)
+        cutscenes.patch_skip_cutscenes(arm9)
     if icons:
         sprites.patch_icon_set(arm9)
         sprites.patch_item_icons(arm9)
@@ -154,6 +154,7 @@ def apply_patches(
         skip_minibosses=skip_minibosses,
         infinite_lives=infinite_lives,
     )
+    # story.patch_train_sets(arm9)
     # recompress into the original slot: a rebuilt ROM would shift every file after it
     replace_arm9(d, arm9_off, arm9_len, arm9.pack())
     sprites.install_icon_set(d)
@@ -205,40 +206,19 @@ class MMZXAPatch(APProcedurePatch, APTokenMixin):
             return f.read()
 
 
-def patch_sites(
-    skip_cutscenes: bool = True,
-    character: int = 0,
-    warpsanity: bool = False,
-    skip_minibosses: int = minibosses.MODE_OFF,
-    infinite_lives: bool = False,
-) -> list[tuple[int, bytes, bytes]]:
+def patch_sites(skip_cutscenes: bool = True, character: int = 0, warpsanity: bool = False,
+                skip_minibosses: int = minibosses.MODE_OFF, infinite_lives: bool = False) -> list[tuple[int, bytes, bytes]]:
     """(RAM, vanilla, patched) of every write of apply_patches over the code of the game's ARM9."""
-    return [
-        *start.NEW_GAME_PATCH,
-        *forms.FORM_GRID_PATCH,
-        *forms.RESPAWN_FORM_PATCH,
-        *doors.SCENE_LOCK_PATCH,
-        *cutscenes.SCENE_WALK_PATCH,
-        *story.LIFT_PATCH,
-        *forms.INTERACT_PATCH,
-        *upgrades.LIFE_UP_PATCH,
-        *upgrades.SUB_TANK_PATCH,
-        *upgrades.WEAPON_ENERGY_UPS_PATCH,
-        *((*cutscenes.SKIP_CUTSCENES_PATCH, *cutscenes.SKIP_FLAGS_PATCH) if skip_cutscenes else ()),
-        *pickups.PICKUP_MAILBOX_PATCH,
-        *pickups.REFILL_CUT_PATCH,
-        *ui.GOAL_LINE_PATCH,
-        *ui.NOTIFY_PATCH,
-        *travel.TRAVEL_PATCH,
-        *pickups.PICKUP_AP_PATCH,
-        *sprites.ICON_SET_PATCH,
-        *sprites.ITEM_ICON_PATCH,
-        *sprites.ICON_RETRY_PATCH,
-        *sprites.SPRITE_GUARD_PATCH,
-        *(warps.WARP_POINT_PATCH if warpsanity else ()),
-        *minibosses.miniboss_sites(skip_minibosses),
-        *(lives.INFINITE_LIVES_PATCH if infinite_lives else ()),
-    ]
+    return [*start.NEW_GAME_PATCH, *forms.FORM_GRID_PATCH, *forms.RESPAWN_FORM_PATCH, *doors.SCENE_LOCK_PATCH,
+            *cutscenes.SCENE_WALK_PATCH, *story.LIFT_PATCH, *forms.INTERACT_PATCH,
+            *upgrades.LIFE_UP_PATCH, *upgrades.SUB_TANK_PATCH, *upgrades.WEAPON_ENERGY_UPS_PATCH,
+            *(cutscenes.SKIP_CUTSCENES_PATCH if skip_cutscenes else ()),
+            *pickups.PICKUP_MAILBOX_PATCH, *pickups.REFILL_CUT_PATCH, *ui.GOAL_LINE_PATCH, *ui.NOTIFY_PATCH,
+            *travel.TRAVEL_PATCH, *pickups.PICKUP_AP_PATCH,
+            *sprites.ICON_SET_PATCH, *sprites.ITEM_ICON_PATCH, *sprites.ICON_RETRY_PATCH, *sprites.SPRITE_GUARD_PATCH,
+            *(warps.WARP_POINT_PATCH if warpsanity else ()),
+            *minibosses.miniboss_sites(skip_minibosses),
+            *(lives.INFINITE_LIVES_PATCH if infinite_lives else ())]
 
 
 def pack_version(version: tuple[int, int, int]) -> int:

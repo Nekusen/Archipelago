@@ -10,18 +10,18 @@ BLZ_MAX_MATCH = 18
 BLZ_MAX_DIST = 0x1002  # encoded displacement 0xFFF + 3
 
 
-def _longest_matches(r):
+def longest_matches(r, max_dist=BLZ_MAX_DIST):
     """Longest earlier match at every position of `r`, the data reversed.
 
     Returns (lengths, positions): the longest r[q:q+L], 3 <= L <= 18, that also
-    occurs within 0x1002 bytes before q, and its nearest occurrence; 0 = none.
+    occurs whole within `max_dist` bytes before q, and its nearest occurrence; 0 = none.
     """
     n = len(r)
     lengths = [0] * n
     where = [0] * n
     rfind = r.rfind
     for q in range(n - BLZ_MIN_MATCH + 1):
-        lo = q - BLZ_MAX_DIST
+        lo = q - max_dist
         if lo < 0:
             lo = 0
         p = rfind(r[q : q + BLZ_MIN_MATCH], lo, q)
@@ -43,12 +43,12 @@ def _longest_matches(r):
     return lengths, where
 
 
-def _parse(r, lengths):
+def cheapest_parse(lengths):
     """Token per position (0 = literal, L = reference of L bytes) that minimises the stream.
 
     A literal costs 9 bits and a reference 17: their bytes plus the flag bit.
     """
-    n = len(r)
+    n = len(lengths)
     cost = [0] * (n + 1)
     pick = [0] * n
     for i in range(n - 1, -1, -1):
@@ -69,8 +69,8 @@ def compress(data):
     """
     r = data[::-1]  # encode the reversed data forwards
     n = len(r)
-    lengths, where = _longest_matches(r)
-    pick = _parse(r, lengths)
+    lengths, where = longest_matches(r)
+    pick = cheapest_parse(lengths)
 
     # `gain` is how far the in-place decoder is ahead after each token (output
     # minus input, flag bytes included); the stream is cut at its first peak.
