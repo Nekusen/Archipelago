@@ -6,6 +6,7 @@ from BaseClasses import ItemClassification, Location, Region
 from rule_builder.rules import Has
 
 from .constants import GAME_NAME
+from .data import AREAS
 from .data.locations import BOSSES, DISKS, LOCATIONS, MISSIONS, PICKUPS, UPGRADES, WARPS
 from .data.model import (
     BOSS,
@@ -35,6 +36,10 @@ def _get_names(*categories: str) -> set[str]:
     return {name for name, location in LOCATIONS.items() if location.category in categories}
 
 
+def _get_names_in_area(area: str) -> set[str]:
+    return {name for name, location in LOCATIONS.items() if location.room and location.room[0] == area}
+
+
 LOCATION_GROUPS = {
     "Secret Disks": _get_names(DISK),
     "Life Ups": _get_names(LIFE_UP),
@@ -48,6 +53,8 @@ LOCATION_GROUPS = {
     "Weapon Energy": _get_names(PICKUP_WEAPON),
     "E-Crystals": _get_names(PICKUP_CRYSTAL),
 }
+
+LOCATION_GROUPS |= {area_name: names for area, area_name in AREAS.items() if (names := _get_names_in_area(area))}
 
 
 class MMZXALocation(Location):

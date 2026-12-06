@@ -328,7 +328,7 @@
             ],
             "sections": [
               {
-                "name": "Disk E-22",
+                "name": "Arctic Ice Floe 1: Disk E-22",
                 "item_count": 1
               },
               {
@@ -3101,7 +3101,7 @@
         "name": "Arctic Ice Floe 1",
         "children": [
           {
-            "name": "Disk E-22",
+            "name": "Arctic Ice Floe 1: Disk E-22",
             "map_locations": [
               {
                 "map": "area_e",
@@ -3116,7 +3116,7 @@
             ],
             "sections": [
               {
-                "name": "Disk E-22",
+                "name": "Arctic Ice Floe 1: Disk E-22",
                 "item_count": 1
               }
             ]

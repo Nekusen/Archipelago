@@ -827,12 +827,12 @@ LOCATIONS["Arctic Ice Floe 1: E-Crystal L (2)"] = Spot("e01/left-underwater", Tr
 ENTRANCES["e01: right-side -> right-underwater"] = Edge("e01/right-side", "e01/right-underwater", FORM)   # conn -> Right Underwater
 ENTRANCES["e01 door (3296,752)"] = Edge("e01/right-side", "e02/section-1", True_())   # door -> Arctic Ice Floe 2/Section 1
 #   <- Arctic Ice Floe 2
+LOCATIONS["Arctic Ice Floe 1: Disk E-22"] = Spot(
+    "e01/right-side", MEGAMAN | Has("Chronoforce") | Has("Vulturon") | Has("Argoyle & Ugoyle") | Has("Hedgeshock")
+    | Has("Buckfire") | Has("Rospark"))
 LOCATIONS["Arctic Ice Floe 1: Disk E-25"] = Spot(
     "e01/right-side", MEGAMAN | Has("Buckfire") | Has("Hedgeshock") | Has("Vulturon") | Has("Argoyle & Ugoyle")
     | Has("Queenbee"))
-LOCATIONS["Disk E-22"] = Spot(
-    "e01/right-side", MEGAMAN | Has("Chronoforce") | Has("Vulturon") | Has("Argoyle & Ugoyle") | Has("Hedgeshock")
-    | Has("Buckfire") | Has("Rospark"))
 # region Right Underwater
 ENTRANCES["e01: right-underwater -> left-underwater"] = Edge(
     "e01/right-underwater", "e01/left-underwater", HU & Has("Rospark") | MEGAMAN | Has("Buckfire") | Has("Chronoforce")

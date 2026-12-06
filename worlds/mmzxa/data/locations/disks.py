@@ -83,7 +83,7 @@ DISKS: dict[str, DiskLocation] = {
     "Bio Lab 4: Disk E-23": DiskLocation(id=0x0034, flag=321, room="o04", pos=(768, 1272), index=15),
     "Ouroboros 3: Disk B-2": DiskLocation(id=0x0001, flag=270, room="q03", pos=(2856, 536), index=103),
     "Ouroboros 3: Disk B-3": DiskLocation(id=0x0002, flag=271, room="q03", pos=(3664, 504), index=143),
-    "Disk E-22": DiskLocation(id=0x0033, flag=320),  # dropped by an enemy
+    "Arctic Ice Floe 1: Disk E-22": DiskLocation(id=0x0033, flag=320, room="e01"),  # dropped by an enemy
     "Disk O-2": DiskLocation(id=0x0052, flag=351, active=False),  # handed out by people; in no seed yet
     "Disk O-4": DiskLocation(id=0x0054, flag=353, active=False),  # handed out by people; in no seed yet
 }
