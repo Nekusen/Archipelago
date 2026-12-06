@@ -4135,13 +4135,32 @@
         }
        },
        {
-        "rule": "Has",
+        "rule": "And",
         "options": [],
         "filtered_resolution": false,
-        "args": {
-         "item_name": "Model H",
-         "count": 1
-        }
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model H",
+           "count": 1
+          }
+         },
+         {
+          "rule": "True_",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {}
+         }
+        ]
        },
        {
         "rule": "And",
@@ -12489,6 +12508,31 @@
          "item_name": "Buckfire",
          "count": 1
         }
+       },
+       {
+        "rule": "And",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model H",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model P",
+           "count": 1
+          }
+         }
+        ]
        }
       ]
      }
@@ -13904,44 +13948,13 @@
      "from": "h02/region-4",
      "to": "h04/region-2",
      "rule": {
-      "rule": "Or",
+      "rule": "Has",
       "options": [],
       "filtered_resolution": false,
-      "children": [
-       {
-        "rule": "HasAny",
-        "options": [],
-        "filtered_resolution": false,
-        "args": {
-         "item_names": [
-          "Model A",
-          "Model F",
-          "Model H",
-          "Model L",
-          "Model P",
-          "Model ZX"
-         ]
-        }
-       },
-       {
-        "rule": "Has",
-        "options": [],
-        "filtered_resolution": false,
-        "args": {
-         "item_name": "Queenbee",
-         "count": 1
-        }
-       },
-       {
-        "rule": "Has",
-        "options": [],
-        "filtered_resolution": false,
-        "args": {
-         "item_name": "Vulturon",
-         "count": 1
-        }
-       }
-      ]
+      "args": {
+       "item_name": "Bifrost",
+       "count": 1
+      }
      }
     },
     "h02 door (7536,928)": {
@@ -14555,13 +14568,38 @@
       "filtered_resolution": false,
       "children": [
        {
-        "rule": "Has",
+        "rule": "And",
         "options": [],
         "filtered_resolution": false,
-        "args": {
-         "item_name": "Rospark",
-         "count": 1
-        }
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Rospark",
+           "count": 1
+          }
+         },
+         {
+          "rule": "HasAny",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_names": [
+            "Buckfire",
+            "Model A",
+            "Model F",
+            "Model H",
+            "Model L",
+            "Model P",
+            "Model ZX",
+            "Queenbee",
+            "Vulturon"
+           ]
+          }
+         }
+        ]
        },
        {
         "rule": "And",
@@ -25119,6 +25157,15 @@
          "item_name": "Queenbee",
          "count": 1
         }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model L",
+         "count": 1
+        }
        }
       ]
      }
@@ -25223,6 +25270,15 @@
         "filtered_resolution": false,
         "args": {
          "item_name": "Vulturon",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model L",
          "count": 1
         }
        }
@@ -25448,6 +25504,15 @@
         "filtered_resolution": false,
         "args": {
          "item_name": "Queenbee",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Model L",
          "count": 1
         }
        }

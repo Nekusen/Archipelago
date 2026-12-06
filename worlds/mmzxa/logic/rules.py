@@ -777,7 +777,8 @@ ENTRANCES["d03: path-to-waterfall-ruins-mysterious-lab -> bottom-door"] = Edge(
 ENTRANCES["d03 door (1248,1120)"] = Edge("d03/path-to-waterfall-ruins-mysterious-lab", "d03/section-3", GATE_477)   # internal -> Section 3 gate 477
 # region Section 1
 ENTRANCES["d03 door (1568,544)"] = Edge("d03/section-1", "d03/bottom-door", True_())   # internal -> Bottom Door
-LOCATIONS["Hunter's Camp 3: Disk O-6"] = Spot("d03/section-1", Has("Model A") | Has("Model H") | Has("Model F") & ASHE)
+LOCATIONS["Hunter's Camp 3: Disk O-6"] = Spot(
+    "d03/section-1", Has("Model A") | Has("Model H") & GREY | Has("Model F") & ASHE)
 LOCATIONS["Hunter's Camp 3: E-Crystal L"] = Spot(
     "d03/section-1", Has("Model A") | Has("Model H") | Has("Model F") & ASHE | Has("Argoyle & Ugoyle"))
 # region Section 2
@@ -1269,7 +1270,8 @@ ENTRANCES["g02: region-5 -> region-4"] = Edge(
 ENTRANCES["g02: region-5 -> region-8"] = Edge(
     "g02/region-5", "g02/region-8", Has("Model H") | Has("Queenbee") | Has("Vulturon"))   # conn -> Region 8
 ENTRANCES["g02 door (1824,688)"] = Edge("g02/region-5", "g02/section-1", True_())   # internal -> Section 1
-LOCATIONS["Oil Field 2: 1-Up (2)"] = Spot("g02/region-5", Has("Queenbee") | Has("Buckfire"))
+LOCATIONS["Oil Field 2: 1-Up (2)"] = Spot(
+    "g02/region-5", Has("Queenbee") | Has("Buckfire") | Has("Model H") & Has("Model P"))
 LOCATIONS["Oil Field 2: Disk E-19"] = Spot(
     "g02/region-5", Has("Hedgeshock") & Has("Chronoforce") | HU & Has("Chronoforce"))   # Add lightweight chip to logic
 LOCATIONS["Oil Field 2: E-Crystal L (3)"] = Spot("g02/region-5", BREAKER)
@@ -1400,7 +1402,7 @@ ENTRANCES["h02: region-4 -> region-3"] = Edge(
     "h02/region-4", "h02/region-3", MEGAMAN | Has("Queenbee") | Has("Vulturon"))   # conn -> Region 3
 ENTRANCES["h02: region-4 -> region-5"] = Edge(
     "h02/region-4", "h02/region-5", MEGAMAN | Has("Queenbee") | Has("Vulturon"))   # conn -> Region 5
-ENTRANCES["h02 door (3408,832)"] = Edge("h02/region-4", "h04/region-2", MEGAMAN | Has("Queenbee") | Has("Vulturon"))   # door -> Legion HQ 4/Region 2
+ENTRANCES["h02 door (3408,832)"] = Edge("h02/region-4", "h04/region-2", Has("Bifrost"))   # door -> Legion HQ 4/Region 2
 ENTRANCES["h02 door (7536,928)"] = Edge("h02/region-4", "h02/section-2", True_())   # internal -> Section 2
 #   <- Legion HQ 4
 LOCATIONS["Legion HQ 2: 1-Up"] = Spot("h02/region-4", True_())
@@ -1480,7 +1482,7 @@ ENTRANCES["i01 door (2016,560)"] = Edge("i01", "i02/section-1", True_())   # doo
 #   <- Control Center 2
 LOCATIONS["Control Center 1: Disk E-33"] = Spot("i01", HU | Has("Hedgeshock"))
 LOCATIONS["Control Center 1: Life Up"] = Spot(
-    "i01", Has("Rospark") | Has("Buckfire") & MEGAMAN | Has("Queenbee") | Has("Model H"))
+    "i01", Has("Rospark") & CLIMB | Has("Buckfire") & MEGAMAN | Has("Queenbee") | Has("Model H"))
 # region Section 1
 ENTRANCES["i01 door (480,3616)"] = Edge("i01/section-1", "i01", True_())   # internal -> Main
 #   <- Transerver Network
@@ -2169,17 +2171,19 @@ LOCATIONS["Waterfall Ruins 1: Warp Point"] = Spot("n01/section-1", True_())
 # region Region 4
 ENTRANCES["n02: region-4 -> region-5"] = Edge("n02/region-4", "n02/region-5", MOBILE)   # conn -> Region 5
 ENTRANCES["n02 door (1776,1280)"] = Edge("n02/region-4", "n02/section-1", True_())   # internal -> Section 1
-LOCATIONS["Waterfall Ruins 2: Disk E-47"] = Spot("n02/region-4", Has("Model H") | Has("Vulturon") | Has("Queenbee"))
+LOCATIONS["Waterfall Ruins 2: Disk E-47"] = Spot(
+    "n02/region-4", Has("Model H") | Has("Vulturon") | Has("Queenbee") | Has("Model L"))
 # region Region 5
 ENTRANCES["n02: region-5 -> region-4"] = Edge(
     "n02/region-5", "n02/region-4", HU | Has("Model H") | Has("Model P") | Has("Buckfire") | Has("Vulturon")
     | Has("Queenbee"))   # conn -> Region 4
 ENTRANCES["n02: region-5 -> region-6"] = Edge("n02/region-5", "n02/region-6", MOBILE)   # conn -> Region 6
 ENTRANCES["n02: region-5 -> region-8"] = Edge(
-    "n02/region-5", "n02/region-8", Has("Model H") | Has("Queenbee") | Has("Vulturon"))   # conn -> Region 8
+    "n02/region-5", "n02/region-8", Has("Model H") | Has("Queenbee") | Has("Vulturon") | Has("Model L"))   # conn -> Region 8
 # region Region 6
 ENTRANCES["n02: region-6 -> region-5"] = Edge("n02/region-6", "n02/region-5", MOBILE)   # conn -> Region 5
-ENTRANCES["n02: region-6 -> region-7"] = Edge("n02/region-6", "n02/region-7", Has("Model H") | Has("Queenbee"))   # conn -> Region 7
+ENTRANCES["n02: region-6 -> region-7"] = Edge(
+    "n02/region-6", "n02/region-7", Has("Model H") | Has("Queenbee") | Has("Model L"))   # conn -> Region 7
 ENTRANCES["n02 door (288,1408)"] = Edge("n02/region-6", "n03/section-3", True_())   # door -> Waterfall Ruins 3/Section 3
 #   <- Waterfall Ruins 3
 LOCATIONS["Waterfall Ruins 2: Weapon Energy L"] = Spot("n02/region-6", True_())
