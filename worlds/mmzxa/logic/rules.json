@@ -226,11 +226,13 @@
   "k02/region-2",
   "k02/region-3",
   "k02/region-4",
+  "k02/region-5",
   "k03/region-2",
   "k03/region-3",
   "k03/region-4",
   "k03/region-5",
   "k03/region-6",
+  "k03/region-7",
   "k03/section-1",
   "k04/region-1",
   "k04/region-2",
@@ -443,7 +445,7 @@
   "aeolus": "k04/region-2",
   "albert": "q04",
   "argoyle": "n01/region-2",
-  "atlas": "g04/section-1",
+  "atlas": "g04",
   "bifrost": "o03/region-2",
   "buckfire": "c02/boss-arena",
   "cankerfly": "j02",
@@ -4212,13 +4214,32 @@
         }
        },
        {
-        "rule": "Has",
+        "rule": "And",
         "options": [],
         "filtered_resolution": false,
-        "args": {
-         "item_name": "Model H",
-         "count": 1
-        }
+        "children": [
+         {
+          "rule": "Has",
+          "options": [],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model H",
+           "count": 1
+          }
+         },
+         {
+          "rule": "True_",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {}
+         }
+        ]
        },
        {
         "rule": "And",
@@ -13385,19 +13406,6 @@
       }
      }
     },
-    "h01: region-5 -> region-4": {
-     "from": "h01/region-5",
-     "to": "h01/region-4",
-     "rule": {
-      "rule": "Has",
-      "options": [],
-      "filtered_resolution": false,
-      "args": {
-       "item_name": "Model P",
-       "count": 1
-      }
-     }
-    },
     "h01: region-7 -> region-6": {
      "from": "h01/region-7",
      "to": "h01/region-6",
@@ -17645,8 +17653,123 @@
       ]
      }
     },
-    "k02: region-2 -> region-4": {
+    "k02: region-2 -> region-5": {
      "from": "k02/region-2",
+     "to": "k02/region-5",
+     "rule": {
+      "rule": "Or",
+      "options": [],
+      "filtered_resolution": false,
+      "children": [
+       {
+        "rule": "Or",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Re",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 1,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Hu",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "HasAny",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_names": [
+          "Argoyle & Ugoyle",
+          "Buckfire",
+          "Hedgeshock",
+          "Model A",
+          "Model F",
+          "Model H",
+          "Model L",
+          "Model P",
+          "Model ZX",
+          "Queenbee",
+          "Vulturon"
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "k02: region-5 -> region-2": {
+     "from": "k02/region-5",
+     "to": "k02/region-2",
+     "rule": {
+      "rule": "Or",
+      "options": [],
+      "filtered_resolution": false,
+      "children": [
+       {
+        "rule": "HasAny",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_names": [
+          "Buckfire",
+          "Model A",
+          "Model F",
+          "Model H",
+          "Model L",
+          "Model P",
+          "Model ZX",
+          "Queenbee",
+          "Vulturon"
+         ]
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Argoyle & Ugoyle",
+         "count": 1
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Hedgeshock",
+         "count": 1
+        }
+       }
+      ]
+     }
+    },
+    "k02: region-5 -> region-4": {
+     "from": "k02/region-5",
      "to": "k02/region-4",
      "rule": {
       "rule": "Or",
@@ -17713,39 +17836,69 @@
       ]
      }
     },
-    "k02: region-4 -> region-2": {
+    "k02: region-4 -> region-5": {
      "from": "k02/region-4",
-     "to": "k02/region-2",
+     "to": "k02/region-5",
      "rule": {
       "rule": "Or",
       "options": [],
       "filtered_resolution": false,
       "children": [
        {
-        "rule": "Has",
+        "rule": "Or",
         "options": [],
         "filtered_resolution": false,
-        "args": {
-         "item_name": "Queenbee",
-         "count": 1
-        }
+        "children": [
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Re",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 1,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Hu",
+           "count": 1
+          }
+         }
+        ]
        },
        {
-        "rule": "Has",
+        "rule": "HasAny",
         "options": [],
         "filtered_resolution": false,
         "args": {
-         "item_name": "Model H",
-         "count": 1
-        }
-       },
-       {
-        "rule": "Has",
-        "options": [],
-        "filtered_resolution": false,
-        "args": {
-         "item_name": "Vulturon",
-         "count": 1
+         "item_names": [
+          "Argoyle & Ugoyle",
+          "Buckfire",
+          "Hedgeshock",
+          "Model A",
+          "Model F",
+          "Model H",
+          "Model L",
+          "Model P",
+          "Model ZX",
+          "Queenbee",
+          "Vulturon"
+         ]
         }
        }
       ]
@@ -17794,7 +17947,7 @@
    },
    "locations": {
     "Floating Ruins 2: Disk E-2": {
-     "region": "k02/region-2",
+     "region": "k02/region-5",
      "rule": {
       "rule": "Or",
       "options": [],
@@ -18011,7 +18164,7 @@
      }
     },
     "Floating Ruins 2: 1-Up (2)": {
-     "region": "k02/region-2",
+     "region": "k02/region-5",
      "rule": {
       "rule": "True_",
       "options": [],
@@ -18047,7 +18200,7 @@
      }
     },
     "Floating Ruins 2: Weapon Energy L": {
-     "region": "k02/region-2",
+     "region": "k02/region-5",
      "rule": {
       "rule": "True_",
       "options": [],
@@ -18434,6 +18587,96 @@
       ]
      }
     },
+    "k03: region-4 -> region-7": {
+     "from": "k03/region-4",
+     "to": "k03/region-7",
+     "rule": {
+      "rule": "Or",
+      "options": [],
+      "filtered_resolution": false,
+      "children": [
+       {
+        "rule": "Or",
+        "options": [],
+        "filtered_resolution": false,
+        "children": [
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 0,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Re",
+           "count": 1
+          }
+         },
+         {
+          "rule": "Has",
+          "options": [
+           {
+            "option": "worlds.mmzxa.options.Character",
+            "value": 1,
+            "operator": "eq"
+           }
+          ],
+          "filtered_resolution": false,
+          "args": {
+           "item_name": "Model Hu",
+           "count": 1
+          }
+         }
+        ]
+       },
+       {
+        "rule": "HasAny",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "item_names": [
+          "Argoyle & Ugoyle",
+          "Buckfire",
+          "Hedgeshock",
+          "Model A",
+          "Model F",
+          "Model H",
+          "Model L",
+          "Model P",
+          "Model ZX",
+          "Queenbee",
+          "Vulturon"
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "k03: region-7 -> region-4": {
+     "from": "k03/region-7",
+     "to": "k03/region-4",
+     "rule": {
+      "rule": "HasAny",
+      "options": [],
+      "filtered_resolution": false,
+      "args": {
+       "item_names": [
+        "Buckfire",
+        "Model A",
+        "Model F",
+        "Model H",
+        "Model L",
+        "Model P",
+        "Model ZX",
+        "Queenbee",
+        "Vulturon"
+       ]
+      }
+     }
+    },
     "k03 door (288,1280)": {
      "from": "k03/section-1",
      "to": "k02/region-4",
@@ -18465,7 +18708,7 @@
      }
     },
     "k03 door (3296,688)": {
-     "from": "k03/region-4",
+     "from": "k03/region-7",
      "to": "k04/region-4",
      "rule": {
       "rule": "True_",
@@ -18636,7 +18879,7 @@
     },
     "k04 door (288,1264)": {
      "from": "k04/region-4",
-     "to": "k03/region-4",
+     "to": "k03/region-7",
      "rule": {
       "rule": "True_",
       "options": [],
@@ -33544,19 +33787,34 @@
      "from": "z01",
      "to": "a04/region-4",
      "rule": {
-      "rule": "Has",
-      "options": [
-       {
-        "option": "worlds.mmzxa.options.Warpsanity",
-        "value": 1,
-        "operator": "eq"
-       }
-      ],
+      "rule": "And",
+      "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_name": "Warp Point - Mysterious Lab 4",
-       "count": 1
-      }
+      "children": [
+       {
+        "rule": "BossRequirement",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "boss_id": "hedgeshock"
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [
+         {
+          "option": "worlds.mmzxa.options.Warpsanity",
+          "value": 1,
+          "operator": "eq"
+         }
+        ],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Warp Point - Mysterious Lab 4",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "z01 warp to c01": {
@@ -33909,19 +34167,34 @@
      "from": "z01",
      "to": "f04/region-2",
      "rule": {
-      "rule": "Has",
-      "options": [
-       {
-        "option": "worlds.mmzxa.options.Warpsanity",
-        "value": 1,
-        "operator": "eq"
-       }
-      ],
+      "rule": "And",
+      "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_name": "Warp Point - Tower of Verdure 4",
-       "count": 1
-      }
+      "children": [
+       {
+        "rule": "BossRequirement",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "boss_id": "rospark"
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [
+         {
+          "option": "worlds.mmzxa.options.Warpsanity",
+          "value": 1,
+          "operator": "eq"
+         }
+        ],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Warp Point - Tower of Verdure 4",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "z01 warp to g01": {
@@ -33985,19 +34258,34 @@
      "from": "z01",
      "to": "g04",
      "rule": {
-      "rule": "Has",
-      "options": [
-       {
-        "option": "worlds.mmzxa.options.Warpsanity",
-        "value": 1,
-        "operator": "eq"
-       }
-      ],
+      "rule": "And",
+      "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_name": "Warp Point - Oil Field 4",
-       "count": 1
-      }
+      "children": [
+       {
+        "rule": "BossRequirement",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "boss_id": "atlas"
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [
+         {
+          "option": "worlds.mmzxa.options.Warpsanity",
+          "value": 1,
+          "operator": "eq"
+         }
+        ],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Warp Point - Oil Field 4",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "z01 warp to h01": {
@@ -34238,19 +34526,34 @@
      "from": "z01",
      "to": "j04",
      "rule": {
-      "rule": "Has",
-      "options": [
-       {
-        "option": "worlds.mmzxa.options.Warpsanity",
-        "value": 1,
-        "operator": "eq"
-       }
-      ],
+      "rule": "And",
+      "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_name": "Warp Point - Highway 4",
-       "count": 1
-      }
+      "children": [
+       {
+        "rule": "BossRequirement",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "boss_id": "thetis"
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [
+         {
+          "option": "worlds.mmzxa.options.Warpsanity",
+          "value": 1,
+          "operator": "eq"
+         }
+        ],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Warp Point - Highway 4",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "z01 warp to k01": {
@@ -34336,19 +34639,34 @@
      "from": "z01",
      "to": "k04/region-4",
      "rule": {
-      "rule": "Has",
-      "options": [
-       {
-        "option": "worlds.mmzxa.options.Warpsanity",
-        "value": 1,
-        "operator": "eq"
-       }
-      ],
+      "rule": "And",
+      "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_name": "Warp Point - Floating Ruins 4",
-       "count": 1
-      }
+      "children": [
+       {
+        "rule": "BossRequirement",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "boss_id": "aeolus"
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [
+         {
+          "option": "worlds.mmzxa.options.Warpsanity",
+          "value": 1,
+          "operator": "eq"
+         }
+        ],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Warp Point - Floating Ruins 4",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "z01 warp to l01": {
@@ -34586,19 +34904,34 @@
      "from": "z01",
      "to": "o03/region-1",
      "rule": {
-      "rule": "Has",
-      "options": [
-       {
-        "option": "worlds.mmzxa.options.Warpsanity",
-        "value": 1,
-        "operator": "eq"
-       }
-      ],
+      "rule": "And",
+      "options": [],
       "filtered_resolution": false,
-      "args": {
-       "item_name": "Warp Point - Bio Lab 3",
-       "count": 1
-      }
+      "children": [
+       {
+        "rule": "BossRequirement",
+        "options": [],
+        "filtered_resolution": false,
+        "args": {
+         "boss_id": "bifrost"
+        }
+       },
+       {
+        "rule": "Has",
+        "options": [
+         {
+          "option": "worlds.mmzxa.options.Warpsanity",
+          "value": 1,
+          "operator": "eq"
+         }
+        ],
+        "filtered_resolution": false,
+        "args": {
+         "item_name": "Warp Point - Bio Lab 3",
+         "count": 1
+        }
+       }
+      ]
      }
     },
     "z01 warp to o04": {
@@ -34688,6 +35021,14 @@
       "filtered_resolution": false,
       "args": {
        "region_name": "k03/region-6"
+      }
+     },
+     {
+      "rule": "CanReachRegion",
+      "options": [],
+      "filtered_resolution": false,
+      "args": {
+       "region_name": "k03/region-7"
       }
      },
      {

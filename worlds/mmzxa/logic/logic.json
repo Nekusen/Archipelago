@@ -809,7 +809,8 @@
       "A"
      ],
      [
-      "H"
+      "H",
+      "GREY"
      ],
      [
       "F",
@@ -2905,6 +2906,19 @@
    },
    "unsure": false
   },
+  "z01 warp to a04": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "BOSS_HEDGESHOCK"
+     ]
+    ]
+   },
+   "unsure": false
+  },
   "z01 warp to e03": {
    "dst_pos": null,
    "note": "the warp point stands under water: the human form floats up and cannot move",
@@ -2968,6 +2982,71 @@
      ],
      [
       "QUEENBEE"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "z01 warp to f04": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "BOSS_ROSPARK"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "z01 warp to g04": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "BOSS_ATLAS"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "z01 warp to j04": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "BOSS_THETIS"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "z01 warp to k04": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "BOSS_AEOLUS"
+     ]
+    ]
+   },
+   "unsure": false
+  },
+  "z01 warp to o03": {
+   "dst_pos": null,
+   "note": "",
+   "pos": null,
+   "req": {
+    "normal": [
+     [
+      "BOSS_BIFROST"
      ]
     ]
    },
@@ -9600,19 +9679,6 @@
      "unsure": false
     },
     {
-     "from": "region-5",
-     "note": "",
-     "req": {
-      "normal": [
-       [
-        "P"
-       ]
-      ]
-     },
-     "to": "region-4",
-     "unsure": false
-    },
-    {
      "from": "region-7",
      "note": "",
      "req": {
@@ -12142,6 +12208,38 @@
        ]
       ]
      },
+     "to": "region-5",
+     "unsure": false
+    },
+    {
+     "from": "region-5",
+     "note": "",
+     "req": {
+      "normal": [
+       [
+        "CLIMB"
+       ],
+       [
+        "ARGOYLE"
+       ],
+       [
+        "HEDGESHOCK"
+       ]
+      ]
+     },
+     "to": "region-2",
+     "unsure": false
+    },
+    {
+     "from": "region-5",
+     "note": "",
+     "req": {
+      "normal": [
+       [
+        "MOBILE"
+       ]
+      ]
+     },
      "to": "region-4",
      "unsure": false
     },
@@ -12151,17 +12249,11 @@
      "req": {
       "normal": [
        [
-        "QUEENBEE"
-       ],
-       [
-        "H"
-       ],
-       [
-        "VULTURON"
+        "MOBILE"
        ]
       ]
      },
-     "to": "region-2",
+     "to": "region-5",
      "unsure": false
     }
    ],
@@ -12211,24 +12303,24 @@
        1048
       ],
       [
-       2851,
-       1026
+       1737,
+       1005
       ],
       [
-       2858,
-       700
+       1760,
+       663
       ],
       [
-       3397,
-       655
+       1753,
+       555
       ],
       [
-       3401,
-       262
+       1734,
+       334
       ],
       [
-       2866,
-       277
+       1721,
+       311
       ]
      ]
     },
@@ -12275,6 +12367,37 @@
       [
        3404,
        783
+      ]
+     ]
+    },
+    "region-5": {
+     "color": "#d7aefb",
+     "name": "Region 5",
+     "note": "",
+     "poly": [
+      [
+       1773,
+       347
+      ],
+      [
+       1776,
+       992
+      ],
+      [
+       3078,
+       992
+      ],
+      [
+       3101,
+       725
+      ],
+      [
+       3407,
+       669
+      ],
+      [
+       3381,
+       256
       ]
      ]
     }
@@ -12347,6 +12470,32 @@
        [
         "BIFROST",
         "P"
+       ]
+      ]
+     },
+     "to": "region-4",
+     "unsure": false
+    },
+    {
+     "from": "region-4",
+     "note": "",
+     "req": {
+      "normal": [
+       [
+        "MOBILE"
+       ]
+      ]
+     },
+     "to": "region-7",
+     "unsure": false
+    },
+    {
+     "from": "region-7",
+     "note": "",
+     "req": {
+      "normal": [
+       [
+        "CLIMB"
        ]
       ]
      },
@@ -12431,8 +12580,8 @@
        730
       ],
       [
-       3408,
-       757
+       3155,
+       582
       ],
       [
        3408,
@@ -12491,6 +12640,29 @@
       [
        2048,
        1344
+      ]
+     ]
+    },
+    "region-7": {
+     "color": "#78d9ec",
+     "name": "Region 7",
+     "note": "",
+     "poly": [
+      [
+       3230,
+       626
+      ],
+      [
+       3234,
+       744
+      ],
+      [
+       3389,
+       734
+      ],
+      [
+       3386,
+       615
       ]
      ]
     },

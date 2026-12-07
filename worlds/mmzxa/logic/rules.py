@@ -47,7 +47,7 @@ BOSS_ARENAS = {
     "aeolus": "k04/region-2",
     "albert": "q04",
     "argoyle": "n01/region-2",
-    "atlas": "g04/section-1",
+    "atlas": "g04",
     "bifrost": "o03/region-2",
     "buckfire": "c02/boss-arena",
     "cankerfly": "j02",
@@ -293,11 +293,13 @@ REGIONS = [
     "k02/region-2",
     "k02/region-3",
     "k02/region-4",
+    "k02/region-5",
     "k03/region-2",
     "k03/region-3",
     "k03/region-4",
     "k03/region-5",
     "k03/region-6",
+    "k03/region-7",
     "k03/section-1",
     "k04/region-1",
     "k04/region-2",
@@ -780,7 +782,7 @@ ENTRANCES["d03 door (1568,544)"] = Edge("d03/section-1", "d03/bottom-door", True
 LOCATIONS["Hunter's Camp 3: Disk O-6"] = Spot(
     "d03/section-1", Has("Model A") | Has("Model H") & GREY | Has("Model F") & ASHE)
 LOCATIONS["Hunter's Camp 3: E-Crystal L"] = Spot(
-    "d03/section-1", Has("Model A") | Has("Model H") | Has("Model F") & ASHE | Has("Argoyle & Ugoyle"))
+    "d03/section-1", Has("Model A") | Has("Model H") & GREY | Has("Model F") & ASHE | Has("Argoyle & Ugoyle"))
 # region Section 2
 ENTRANCES["d03 door (2080,544)"] = Edge("d03/section-2", "d03/tower-of-verdure-entrance", True_())   # internal -> Tower of Verdure Entrance
 # region Section 3
@@ -1366,7 +1368,6 @@ ENTRANCES["h01: region-4 -> region-5"] = Edge("h01/region-4", "h01/region-5", Ha
 LOCATIONS["Defeat Siarnaq"] = Spot("h01/region-4", BossRequirement("siarnaq"))   # the player's boss_logic requirement
 LOCATIONS["Defeated: Siarnaq"] = LOCATIONS["Defeat Siarnaq"]   # event
 # region Region 5
-ENTRANCES["h01: region-5 -> region-4"] = Edge("h01/region-5", "h01/region-4", Has("Model P"))   # conn -> Region 4
 ENTRANCES["h01 door (4320,1472)"] = Edge("h01/region-5", "h02/section-1", Has("Model P"))   # door -> Legion HQ 2/Section 1
 #   <- Legion HQ 2
 LOCATIONS["Legion HQ 1: Disk B-9"] = Spot("h01/region-5", Has("Model P"))
@@ -1710,26 +1711,29 @@ ENTRANCES["k02: region-1 -> region-2"] = Edge("k02/region-1", "k02/region-2", MO
 ENTRANCES["k02 door (288,704)"] = Edge("k02/region-1", "k02/region-3", True_())   # internal -> Region 3
 # region Region 2
 ENTRANCES["k02: region-2 -> region-1"] = Edge("k02/region-2", "k02/region-1", MOBILE)   # conn -> Region 1
-ENTRANCES["k02: region-2 -> region-4"] = Edge("k02/region-2", "k02/region-4", MOBILE)   # conn -> Region 4
+ENTRANCES["k02: region-2 -> region-5"] = Edge("k02/region-2", "k02/region-5", MOBILE)   # conn -> Region 5
 LOCATIONS["Floating Ruins 2: 1-Up"] = Spot("k02/region-2", True_())
-LOCATIONS["Floating Ruins 2: 1-Up (2)"] = Spot("k02/region-2", True_())
-LOCATIONS["Floating Ruins 2: Disk E-2"] = Spot(
-    "k02/region-2", Has("Vulturon") | Has("Model H") & Has("Bifrost") | Has("Model H") & Has("Model L")
-    | Has("Queenbee") & Has("Bifrost") | Has("Queenbee") & Has("Model L") | Has("Chronoforce") & MOBILE)
 LOCATIONS["Floating Ruins 2: E-Crystal L"] = Spot("k02/region-2", True_())
 LOCATIONS["Floating Ruins 2: E-Crystal L (2)"] = Spot("k02/region-2", True_())
 LOCATIONS["Floating Ruins 2: Energy Capsule L"] = Spot("k02/region-2", True_())
-LOCATIONS["Floating Ruins 2: Weapon Energy L"] = Spot("k02/region-2", True_())
 # region Region 3
 ENTRANCES["k02 door (288,1280)"] = Edge("k02/region-3", "k01/region-5", True_())   # door -> Floating Ruins 1/Region 5
 ENTRANCES["k02 door (480,1280)"] = Edge("k02/region-3", "k02/region-1", True_())   # internal -> Region 1
 #   <- Floating Ruins 1, Transerver Network
 LOCATIONS["Floating Ruins 2: Warp Point"] = Spot("k02/region-3", True_())
 # region Region 4
-ENTRANCES["k02: region-4 -> region-2"] = Edge(
-    "k02/region-4", "k02/region-2", Has("Queenbee") | Has("Model H") | Has("Vulturon"))   # conn -> Region 2
+ENTRANCES["k02: region-4 -> region-5"] = Edge("k02/region-4", "k02/region-5", MOBILE)   # conn -> Region 5
 ENTRANCES["k02 door (3296,880)"] = Edge("k02/region-4", "k03/section-1", True_())   # door -> Floating Ruins 3/Section 1
 #   <- Floating Ruins 3
+# region Region 5
+ENTRANCES["k02: region-5 -> region-2"] = Edge(
+    "k02/region-5", "k02/region-2", CLIMB | Has("Argoyle & Ugoyle") | Has("Hedgeshock"))   # conn -> Region 2
+ENTRANCES["k02: region-5 -> region-4"] = Edge("k02/region-5", "k02/region-4", MOBILE)   # conn -> Region 4
+LOCATIONS["Floating Ruins 2: 1-Up (2)"] = Spot("k02/region-5", True_())
+LOCATIONS["Floating Ruins 2: Disk E-2"] = Spot(
+    "k02/region-5", Has("Vulturon") | Has("Model H") & Has("Bifrost") | Has("Model H") & Has("Model L")
+    | Has("Queenbee") & Has("Bifrost") | Has("Queenbee") & Has("Model L") | Has("Chronoforce") & MOBILE)
+LOCATIONS["Floating Ruins 2: Weapon Energy L"] = Spot("k02/region-5", True_())
 
 # --- Floating Ruins 3 [k03]
 # region Region 2
@@ -1742,16 +1746,19 @@ ENTRANCES["k03: region-4 -> region-3"] = Edge(
     "k03/region-4", "k03/region-3", Has("Bifrost") & MEGAMAN & Has("Buckfire") | Has("Bifrost") & Has("Queenbee")
     & STAIRS | Has("Bifrost") & Has("Model H") | Has("Bifrost") & Has("Vulturon") & STAIRS)   # conn -> Region 3
 ENTRANCES["k03: region-4 -> region-5"] = Edge("k03/region-4", "k03/region-5", Has("Bifrost") & Has("Model P"))   # conn -> Region 5
+ENTRANCES["k03: region-4 -> region-7"] = Edge("k03/region-4", "k03/region-7", MOBILE)   # conn -> Region 7
 ENTRANCES["k03 door (288,896)"] = Edge("k03/region-4", "k03/section-1", True_())   # internal -> Section 1
-ENTRANCES["k03 door (3296,688)"] = Edge("k03/region-4", "k04/region-4", True_())   # door -> Floating Ruins 4/Region 4
 ENTRANCES["k03 door (1056,896)"] = Edge("k03/region-4", "k03/region-6", True_())   # internal -> Region 6
-#   <- Floating Ruins 4
 LOCATIONS["Floating Ruins 3: 1-Up"] = Spot("k03/region-4", Has("Bifrost") | Has("Chronoforce"))
 LOCATIONS["Floating Ruins 3: Disk E-31"] = Spot("k03/region-4", Has("Vulturon") | Has("Model H"))
 # region Region 5
 ENTRANCES["k03: region-5 -> region-4"] = Edge("k03/region-5", "k03/region-4", Has("Bifrost") & Has("Model P"))   # conn -> Region 4
 # region Region 6
 ENTRANCES["k03 door (2080,1280)"] = Edge("k03/region-6", "k03/region-4", True_())   # internal -> Region 4
+# region Region 7
+ENTRANCES["k03: region-7 -> region-4"] = Edge("k03/region-7", "k03/region-4", CLIMB)   # conn -> Region 4
+ENTRANCES["k03 door (3296,688)"] = Edge("k03/region-7", "k04/region-4", True_())   # door -> Floating Ruins 4/Region 4
+#   <- Floating Ruins 4
 # region Section 1
 ENTRANCES["k03 door (288,1280)"] = Edge("k03/section-1", "k02/region-4", True_())   # door -> Floating Ruins 2/Region 4
 ENTRANCES["k03 door (480,1280)"] = Edge("k03/section-1", "k03/region-4", True_())   # internal -> Region 4
@@ -1776,7 +1783,7 @@ LOCATIONS["Floating Ruins 4: Disk B-16"] = Spot(
 LOCATIONS["Mission - Model W (F.Ruins)"] = Spot("k04/region-3", Has("Defeated: Aeolus"))   # its bosses, then the game closes it
 LOCATIONS["Cleared: Model W (F.Ruins)"] = LOCATIONS["Mission - Model W (F.Ruins)"]   # event
 # region Region 4
-ENTRANCES["k04 door (288,1264)"] = Edge("k04/region-4", "k03/region-4", True_())   # door -> Floating Ruins 3/Region 4
+ENTRANCES["k04 door (288,1264)"] = Edge("k04/region-4", "k03/region-7", True_())   # door -> Floating Ruins 3/Region 7
 ENTRANCES["k04 door (480,1264)"] = Edge("k04/region-4", "k04/region-1", True_())   # internal -> Region 1
 #   <- Floating Ruins 3, Transerver Network
 LOCATIONS["Floating Ruins 4: Warp Point"] = Spot("k04/region-4", True_())
@@ -2639,7 +2646,8 @@ LOCATIONS["Defeat Albert (goal)"] = LOCATIONS["Defeat Albert"]   # the Victory e
 ENTRANCES["z01 warp to a03"] = Edge(
     "z01", "a03/region-5", Has("Warp Point - Mysterious Lab 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Mysterious Lab 3/Region 5 with warpsanity: Warp Point - Mysterious Lab 3; without: never
 ENTRANCES["z01 warp to a04"] = Edge(
-    "z01", "a04/region-4", Has("Warp Point - Mysterious Lab 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Mysterious Lab 4/Region 4 with warpsanity: Warp Point - Mysterious Lab 4; without: never
+    "z01", "a04/region-4", BossRequirement("hedgeshock")
+    & Has("Warp Point - Mysterious Lab 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Mysterious Lab 4/Region 4 with warpsanity: Warp Point - Mysterious Lab 4; without: never
 ENTRANCES["z01 warp to c01"] = Edge(
     "z01", "c01/section-1", Has("Warp Point - Train 1", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Train 1/Section 1 with warpsanity: Warp Point - Train 1; without: never
 ENTRANCES["z01 warp to c03"] = Edge(
@@ -2662,7 +2670,8 @@ ENTRANCES["z01 warp to f02"] = Edge(
 ENTRANCES["z01 warp to f03"] = Edge(
     "z01", "f03/section-1", Has("Warp Point - Tower of Verdure 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Tower of Verdure 3/Section 1 with warpsanity: Warp Point - Tower of Verdure 3; without: never
 ENTRANCES["z01 warp to f04"] = Edge(
-    "z01", "f04/region-2", Has("Warp Point - Tower of Verdure 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Tower of Verdure 4/Region 2 with warpsanity: Warp Point - Tower of Verdure 4; without: never
+    "z01", "f04/region-2", BossRequirement("rospark")
+    & Has("Warp Point - Tower of Verdure 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Tower of Verdure 4/Region 2 with warpsanity: Warp Point - Tower of Verdure 4; without: never
 ENTRANCES["z01 warp to g01"] = Edge(
     "z01", "g01/section-2", Has("Warp Point - Oil Field 1", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Oil Field 1/Section 2 with warpsanity: Warp Point - Oil Field 1; without: never
 ENTRANCES["z01 warp to g02"] = Edge(
@@ -2670,7 +2679,7 @@ ENTRANCES["z01 warp to g02"] = Edge(
 ENTRANCES["z01 warp to g03"] = Edge(
     "z01", "g03", Has("Warp Point - Oil Field 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Oil Field 3 with warpsanity: Warp Point - Oil Field 3; without: never
 ENTRANCES["z01 warp to g04"] = Edge(
-    "z01", "g04", Has("Warp Point - Oil Field 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Oil Field 4 with warpsanity: Warp Point - Oil Field 4; without: never
+    "z01", "g04", BossRequirement("atlas") & Has("Warp Point - Oil Field 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Oil Field 4 with warpsanity: Warp Point - Oil Field 4; without: never
 ENTRANCES["z01 warp to h01"] = Edge(
     "z01", "h01/section-1", Has("Warp Point - Legion HQ 1", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Legion HQ 1/Section 1 with warpsanity: Warp Point - Legion HQ 1; without: never
 ENTRANCES["z01 warp to h02"] = Edge(
@@ -2691,7 +2700,8 @@ ENTRANCES["z01 warp to j01"] = Edge(
     | Has("Area Access - Highway", options=[OptionFilter(Warpsanity, 0)]))   # warp -> Highway 1/Section 1 with warpsanity: Warp Point - Highway 1; without: Area Access - Highway
 ENTRANCES["z01 warp to j02"] = Edge("z01", "j02", Has("Warp Point - Highway 2", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Highway 2 with warpsanity: Warp Point - Highway 2; without: never
 ENTRANCES["z01 warp to j03"] = Edge("z01", "j03", Has("Warp Point - Highway 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Highway 3 with warpsanity: Warp Point - Highway 3; without: never
-ENTRANCES["z01 warp to j04"] = Edge("z01", "j04", Has("Warp Point - Highway 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Highway 4 with warpsanity: Warp Point - Highway 4; without: never
+ENTRANCES["z01 warp to j04"] = Edge(
+    "z01", "j04", BossRequirement("thetis") & Has("Warp Point - Highway 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Highway 4 with warpsanity: Warp Point - Highway 4; without: never
 ENTRANCES["z01 warp to k01"] = Edge(
     "z01", "k01/section-1", Has("Warp Point - Floating Ruins 1", options=[OptionFilter(Warpsanity, 1)])
     | Has("Area Access - Floating Ruins", options=[OptionFilter(Warpsanity, 0)]))   # warp -> Floating Ruins 1/Section 1 with warpsanity: Warp Point - Floating Ruins 1; without: Area Access - Floating Ruins
@@ -2700,7 +2710,8 @@ ENTRANCES["z01 warp to k02"] = Edge(
 ENTRANCES["z01 warp to k03"] = Edge(
     "z01", "k03/section-1", Has("Warp Point - Floating Ruins 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Floating Ruins 3/Section 1 with warpsanity: Warp Point - Floating Ruins 3; without: never
 ENTRANCES["z01 warp to k04"] = Edge(
-    "z01", "k04/region-4", Has("Warp Point - Floating Ruins 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Floating Ruins 4/Region 4 with warpsanity: Warp Point - Floating Ruins 4; without: never
+    "z01", "k04/region-4", BossRequirement("aeolus")
+    & Has("Warp Point - Floating Ruins 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Floating Ruins 4/Region 4 with warpsanity: Warp Point - Floating Ruins 4; without: never
 ENTRANCES["z01 warp to l01"] = Edge(
     "z01", "l01/region-3", Has("Warp Point - Scrapyard 1", options=[OptionFilter(Warpsanity, 1)])
     | Has("Area Access - Scrapyard", options=[OptionFilter(Warpsanity, 0)]))   # warp -> Scrapyard 1/Region 3 with warpsanity: Warp Point - Scrapyard 1; without: Area Access - Scrapyard
@@ -2725,7 +2736,8 @@ ENTRANCES["z01 warp to o01"] = Edge(
 ENTRANCES["z01 warp to o02"] = Edge(
     "z01", "o02/section-1", Has("Warp Point - Bio Lab 2", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Bio Lab 2/Section 1 with warpsanity: Warp Point - Bio Lab 2; without: never
 ENTRANCES["z01 warp to o03"] = Edge(
-    "z01", "o03/region-1", Has("Warp Point - Bio Lab 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Bio Lab 3/Region 1 with warpsanity: Warp Point - Bio Lab 3; without: never
+    "z01", "o03/region-1", BossRequirement("bifrost")
+    & Has("Warp Point - Bio Lab 3", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Bio Lab 3/Region 1 with warpsanity: Warp Point - Bio Lab 3; without: never
 ENTRANCES["z01 warp to o04"] = Edge(
     "z01", "o04/region-1", Has("Warp Point - Bio Lab 4", options=[OptionFilter(Warpsanity, 1)]))   # warp -> Bio Lab 4/Region 1 with warpsanity: Warp Point - Bio Lab 4; without: never
 #   <- Mysterious Lab 4, Hunter's Camp 1, Arctic Ice Floe 4, Oil Field 3, Legion HQ 3, Legion HQ 4, Control Center 4, Highway 4, Floating Ruins 4, Scrapyard 4, Quarry 4, Waterfall Ruins 4, Bio Lab 3
@@ -2735,4 +2747,5 @@ LOCATIONS["Disk O-2"] = Spot("Field", True_())   # area None   Find Owner of Bac
 LOCATIONS["Disk O-4"] = Spot("Field", True_())   # area None   Find the Hero Goods Side Quest
 LOCATIONS["Floating Ruins 3: Sub Tank"] = Spot(
     "Field", CanReachRegion("k03/region-2") | CanReachRegion("k03/region-3") | CanReachRegion("k03/region-4")
-    | CanReachRegion("k03/region-5") | CanReachRegion("k03/region-6") | CanReachRegion("k03/section-1"))   # k03   Meg Sidequest
+    | CanReachRegion("k03/region-5") | CanReachRegion("k03/region-6") | CanReachRegion("k03/region-7")
+    | CanReachRegion("k03/section-1"))   # k03   Meg Sidequest
