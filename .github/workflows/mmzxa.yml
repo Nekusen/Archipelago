@@ -1,0 +1,52 @@
+name: Mega Man ZX Advent
+
+on:
+  push:
+    paths:
+      - "worlds/mmzxa/**"
+      - ".github/workflows/mmzxa.yml"
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Eijebong/ap-actions/ap-tests@main
+        with:
+          apworld-path: worlds/mmzxa
+          ap-version: "0.6.8"
+          python-version: "3.12"
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Eijebong/ap-actions/fuzz@main
+        with:
+          apworld-path: worlds/mmzxa
+          ap-version: "0.6.8"
+          python-version: "3.12"
+          runs: 200
+
+  generated-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the assembler
+        run: pip install keystone-engine==0.9.2 capstone==5.0.9
+
+      - name: Build the patch and compare it with rom/asm_data.py
+        run: python worlds/mmzxa/tools/build_asm.py --check
+
+      - name: Rebuild the rules and compare them with logic/rules.py and logic/rules.json
+        run: |
+          python worlds/mmzxa/tools/check_logic.py --quiet
+          if ! git diff --quiet -- worlds/mmzxa/logic; then
+            git diff --stat -- worlds/mmzxa/logic
+            echo "::error::logic/rules.py or logic/rules.json is not what logic/logic.json gives: run tools/check_logic.py and commit the result"
+            exit 1
+          fi
