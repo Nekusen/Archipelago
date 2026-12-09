@@ -218,7 +218,7 @@ class NotifyStyle(Choice):
 OPTION_GROUPS = [
     OptionGroup("Goal", [Goal, GoalRequirements, RequiredSecretDisks, TotalSecretDisks]),
     OptionGroup("Starting Options", [Character, StartingForm, StartWithRedCardKey, CampLadder]),
-    OptionGroup("Sanities", [Warpsanity]),
+    # OptionGroup("Sanities", [Warpsanity]),
     OptionGroup("Logic", [BossLogic]),
     OptionGroup("Quality of Life", [SkipBossRush, SkipMinibosses, InfiniteLives]),
     OptionGroup("Misc", [DeathLink, NotifyStyle, NotifyReceived, NotifySent]),
