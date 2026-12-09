@@ -1710,7 +1710,6 @@ LOCATIONS["Floating Ruins 1: Warp Point"] = Spot("k01/section-1", True_())
 ENTRANCES["k02: region-1 -> region-2"] = Edge("k02/region-1", "k02/region-2", MOBILE)   # conn -> Region 2
 ENTRANCES["k02 door (288,704)"] = Edge("k02/region-1", "k02/region-3", True_())   # internal -> Region 3
 # region Region 2
-ENTRANCES["k02: region-2 -> region-1"] = Edge("k02/region-2", "k02/region-1", MOBILE)   # conn -> Region 1
 ENTRANCES["k02: region-2 -> region-5"] = Edge("k02/region-2", "k02/region-5", MOBILE)   # conn -> Region 5
 LOCATIONS["Floating Ruins 2: 1-Up"] = Spot("k02/region-2", True_())
 LOCATIONS["Floating Ruins 2: E-Crystal L"] = Spot("k02/region-2", True_())

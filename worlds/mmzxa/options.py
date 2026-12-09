@@ -11,6 +11,7 @@ from Options import (
     Range,
     StartInventoryPool,
     Toggle,
+    Visibility,
 )
 
 SECRET_DISKS = "Secret Disks"
@@ -130,6 +131,7 @@ class Warpsanity(Toggle):
     Warping to it needs its Warp Point item that you can find in the multiworld instead."""
 
     display_name = "Warpsanity"
+    visibility = Visibility.spoiler
 
 
 class BossLogic(OptionDict):

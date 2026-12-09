@@ -12195,19 +12195,6 @@
        ]
       ]
      },
-     "to": "region-1",
-     "unsure": false
-    },
-    {
-     "from": "region-2",
-     "note": "",
-     "req": {
-      "normal": [
-       [
-        "MOBILE"
-       ]
-      ]
-     },
      "to": "region-5",
      "unsure": false
     },
