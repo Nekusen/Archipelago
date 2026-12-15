@@ -1,18 +1,31 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
 
 from Options import (
     Choice,
     DefaultOnToggle,
     OptionError,
     OptionGroup,
+    OptionList,
     OptionSet,
     PerGameCommonOptions,
     Range,
     Toggle,
+    Visibility,
 )
+from typing_extensions import override
 
+from .data.addresses import (
+    COLOR_ALTERNATE,
+    COLOR_CLEAR,
+    COLOR_GOLD,
+    COLOR_NORMAL,
+    COLOR_SHADOW,
+    COLOR_SILVER,
+)
 from .data.borgs import NAMES, RANDOMIZABLE
 from .data.chapters import CHAPTERS, TUTORIAL_CHAPTER, VARIANT_PAIRS
 from .logic.achievements import (
@@ -41,6 +54,7 @@ from .logic.enemies import (
     STAT_VANILLA,
     get_blacklisted_enemies,
 )
+from .logic.enemy_plando import PlandoError, parse_entries
 from .logic.progression import (
     GOAL_COSMIC_DRAGON,
     GOAL_CUSTOM,
@@ -52,10 +66,23 @@ from .logic.progression import (
     POOL_MAIN,
 )
 
+if TYPE_CHECKING:
+    from Generate import PlandoOptions
+    from worlds.AutoWorld import World
+
 UNLIMITED_RATIO = float("inf")
 
 BORG_NAMES = [name.casefold() for name in NAMES.values()]
 TRIBE_KEYS = ["_" + tribe.casefold() for tribe in TRIBE_ORDER]
+COLORS = {
+    "normal": COLOR_NORMAL,
+    "alternate": COLOR_ALTERNATE,
+    "gold": COLOR_GOLD,
+    "silver": COLOR_SILVER,
+    "shadow": COLOR_SHADOW,
+    "clear": COLOR_CLEAR,
+}
+DEFAULT_COLORS = ("normal", "alternate")
 
 
 class Goal(Choice):
@@ -428,6 +455,40 @@ class EnemyRandomizationBlacklist(OptionSet):
     valid_keys = TRIBE_KEYS + BORG_NAMES
 
 
+class EnemyPlando(OptionList):
+    """Specify how you want enemy randomization to behave.
+
+    This is an advanced option.
+    Read (docs/enemy_plando_en.md) and (docs/enemy_slots_en.md).
+    """
+
+    display_name = "Enemy Plando"
+    visibility = Visibility.template | Visibility.spoiler
+
+    @classmethod
+    @override
+    def from_any(cls, data: Any) -> EnemyPlando:
+        if data is None:
+            return cls(())
+        return super().from_any([data] if isinstance(data, Mapping) else data)
+
+
+class EnemyPlandoForce(Toggle):
+    """What happens when an Enemy Plando entry lists borgs that are in
+    Enemy Randomization Blacklist.
+
+    - Off: the blacklist wins. The entry only uses the borgs that are
+      not blacklisted. If none is left, the entry is ignored and the
+      generation log shows a warning.
+    - On: the entry wins and uses exactly the borgs it lists.
+
+    An entry can also carry its own `force: true` or `force: false`,
+    which counts instead of this option for that entry.
+    """
+
+    display_name = "Enemy Plando Force"
+
+
 class CommanderAceBorgs(Choice):
     """What happens to each rival commander's signature borg (for
     example Kakeru's Sasuke). Only used when Enemy Randomization is
@@ -580,6 +641,37 @@ class EnemyLevelMaximum(Range):
     default = 8
 
 
+class BorgRandomizationColor(OptionSet):
+    """The colors a borg can have when Archipelago gives it to you.
+    Each of them gets one of the colors listed here, picked at random.
+
+    Options:
+
+    - normal.
+    - alternate.
+    - gold.
+    - silver.
+    - shadow.
+    - clear.
+
+    Pick at least one color.
+    Keep in mind some borgs don't have an alternative version.
+
+    Example: ['normal', 'alternate', 'gold']
+    """
+
+    display_name = "Borg Randomization Color"
+    valid_keys = tuple(COLORS)
+    valid_keys_casefold = True
+    default = frozenset(DEFAULT_COLORS)
+
+    @override
+    def verify(self, world: type[World], player_name: str, plando_options: PlandoOptions) -> None:
+        super().verify(world, player_name, plando_options)
+        if self.random_str and not self.value:
+            self.value = set(DEFAULT_COLORS)
+
+
 @dataclass
 class GotchaForceOptions(PerGameCommonOptions):
     goal: Goal
@@ -591,6 +683,7 @@ class GotchaForceOptions(PerGameCommonOptions):
     death_crystals_in_pool: DeathCrystalsInPool
     death_crystals_required: DeathCrystalsRequired
     gacha_locations: GachaLocations
+    borg_randomization_color: BorgRandomizationColor
     gacha_partner_kills: GachaPartnerKills
     gacha_rate: GachaRate
     gacha_checks: GachaChecks
@@ -607,6 +700,8 @@ class GotchaForceOptions(PerGameCommonOptions):
     starting_borg: StartingBorg
     enemy_randomization: EnemyRandomization
     enemy_randomization_blacklist: EnemyRandomizationBlacklist
+    enemy_plando: EnemyPlando
+    enemy_plando_force: EnemyPlandoForce
     commander_ace_borgs: CommanderAceBorgs
     boss_borgs: BossBorgs
     partner_borgs: PartnerBorgs
@@ -637,6 +732,7 @@ OPTION_GROUPS = [
         "Pool",
         [
             GachaLocations,
+            BorgRandomizationColor,
             GachaRate,
             GachaChecks,
             Achievements,
@@ -657,6 +753,8 @@ OPTION_GROUPS = [
             StartingBorg,
             EnemyRandomization,
             EnemyRandomizationBlacklist,
+            EnemyPlando,
+            EnemyPlandoForce,
             CommanderAceBorgs,
             BossBorgs,
             PartnerBorgs,
@@ -694,6 +792,8 @@ def validate_options(options: GotchaForceOptions, player_name: str) -> None:
     _validate_range("enemy_ai", options.enemy_ai_minimum, options.enemy_ai_maximum, player_name)
     _validate_range("enemy_level", options.enemy_level_minimum, options.enemy_level_maximum, player_name)
     _validate_blacklist(options, player_name)
+    _validate_enemy_plando(options, player_name)
+    _validate_borg_colors(options, player_name)
 
 
 def _validate_crystals(options: GotchaForceOptions, player_name: str) -> None:
@@ -776,3 +876,19 @@ def _validate_blacklist(options: GotchaForceOptions, player_name: str) -> None:
     candidates = [borg for borg in RANDOMIZABLE if borg not in blacklisted]
     if not candidates:
         raise OptionError(f"{player_name}: enemy_randomization_blacklist leaves no borg to randomize")
+
+
+def _validate_enemy_plando(options: GotchaForceOptions, player_name: str) -> None:
+    try:
+        parse_entries(options.enemy_plando.value)
+    except PlandoError as error:
+        raise OptionError(f"{player_name}: enemy_plando: {error}") from None
+
+
+def _validate_borg_colors(options: GotchaForceOptions, player_name: str) -> None:
+    if not options.borg_randomization_color.value:
+        raise OptionError(f"{player_name}: borg_randomization_color needs at least one color")
+
+
+def borg_color_ids(colors: Iterable[str]) -> list[int]:
+    return sorted({COLORS[color.casefold()] for color in colors})

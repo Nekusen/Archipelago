@@ -8,7 +8,7 @@ from typing import Any, Final
 from .. import items, locations, slot_keys
 from ..data.addresses import N_COMMANDERS, NO_ID
 from ..data.borgs import BORGS, G_RED, G_RED_COST, G_RED_NAME, NEO_G_RED, NEO_G_RED_NAME
-from ..data.chapters import CHAPTERS, NEO_G_RED_CHAPTER
+from ..data.chapters import CHAPTERS
 from ..data.companions import KOTARO, KOTARO_GLOBAL_LEVELS
 from ..data.rewards import REWARDS
 from ..data.zones import ZONES
@@ -33,6 +33,7 @@ from ..logic.enemies import MODE_VANILLA, PARTNER_VANILLA, SPECIAL_VANILLA, STAT
 from ..logic.gacha import UNSCALED_RATE, gacha_chapters
 from ..logic.progression import POOL_ALL
 from ..options import (
+    DEFAULT_COLORS,
     DIFFICULTY_RATIOS,
     UNLIMITED_RATIO,
     CommanderItems,
@@ -44,6 +45,7 @@ from ..options import (
     GachaLocations,
     GFLogicDifficulty,
     TribeForceMinCost,
+    borg_color_ids,
 )
 
 SlotData = Mapping[str, Any]
@@ -73,6 +75,8 @@ SLOT_DEFAULTS: dict[str, Any] = {
     slot_keys.PARTNER_LOGIC: False,
     slot_keys.START_AREAS: (),
     slot_keys.BOX_BORGS: (),
+    slot_keys.BORG_COLORS: borg_color_ids(DEFAULT_COLORS),
+    slot_keys.ENEMY_PLANDO: (),
     slot_keys.PROGRESSION_BORGS: (),
     slot_keys.ACHIEVEMENTS: False,
     slot_keys.ACHIEVEMENT_TYPES: (),
@@ -169,8 +173,6 @@ class _ChapterGates:
     def open(self, chapter: int) -> bool:
         if self.area_on and CHAPTERS[chapter].tile not in self.state.areas:
             return False
-        if chapter == NEO_G_RED_CHAPTER and self.state.g_red < G_RED_COUNT:
-            return False
         if self.partner_gated and not progression.partner_requirement_met(chapter, self.recruited):
             return False
         return True
@@ -248,6 +250,10 @@ def desired_borgs(state: ApState, box_borgs: Iterable[int] = ()) -> set[int]:
     if state.gotcha_box:
         complete.update(b for b in box_borgs if b in BORGS)
     return complete
+
+
+def borg_colors(slot: SlotData) -> list[int]:
+    return list(slot_value(slot, slot_keys.BORG_COLORS)) or borg_color_ids(DEFAULT_COLORS)
 
 
 def pending_fragments(state: ApState) -> dict[int, int]:

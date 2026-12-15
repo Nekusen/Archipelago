@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import random
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
@@ -15,13 +16,14 @@ from .data.borgs import BORGS, COSTS, G_RED, G_RED_COST, NEVER_IN_POOL, STARTING
 from .data.chapters import CHAPTERS
 from .data.zones import STARTING_TILE
 from .game import GAME_NAME
-from .logic import achievements, enemies, gacha, progression
+from .logic import achievements, enemies, enemy_plando, gacha, progression
 from .options import (
     DIFFICULTY_RATIOS,
     OPTION_GROUPS,
     STARTING_BORG_MIN_COST,
     UNLIMITED_RATIO,
     GotchaForceOptions,
+    borg_color_ids,
     validate_options,
 )
 
@@ -115,6 +117,7 @@ class GotchaForceWorld(World):
     location_name_groups = locations.LOCATION_NAME_GROUPS
 
     enemy_seed: int
+    enemy_plando: tuple[enemies.PlandoEntry, ...]
     enemy_plan: enemies.EnemyPlan
     enemy_assignments: Mapping[int, int | None]
     chapter_costs: dict[int, int]
@@ -144,8 +147,9 @@ class GotchaForceWorld(World):
         validate_options(opts, self.player_name)
         self.gf_ratio = DIFFICULTY_RATIOS[opts.gf_logic_difficulty.value]
         tracker_slot = self._tracker_slot()
-        self._plan_enemies(opts, tracker_slot)
+        self._draw_enemy_seed(tracker_slot)
         self._plan_missions(opts, tracker_slot)
+        self._plan_enemies(opts, tracker_slot)
         self._plan_gacha(opts)
         in_logic = self._pick_starting_borg(opts, tracker_slot)
         self._pick_box_borgs(opts, tracker_slot)
@@ -162,20 +166,42 @@ class GotchaForceWorld(World):
             return passthrough.get(self.game)
         return None
 
-    def _plan_enemies(self, opts: GotchaForceOptions, tracker_slot: TrackerSlot) -> None:
+    def _draw_enemy_seed(self, tracker_slot: TrackerSlot) -> None:
         if tracker_slot is not None:
             self.enemy_seed = int(tracker_slot[slot_keys.ENEMY_SEED])
         else:
             self.enemy_seed = self.random.getrandbits(ENEMY_SEED_BITS)
+
+    def _plan_enemies(self, opts: GotchaForceOptions, tracker_slot: TrackerSlot) -> None:
+        if tracker_slot is not None:
+            self.enemy_plando = enemy_plando.from_slot_data(tracker_slot.get(slot_keys.ENEMY_PLANDO, ()))
+        else:
+            self.enemy_plando = self._resolve_enemy_plando(opts)
         self.enemy_plan = enemies.plan_enemies(
             self.enemy_seed,
             opts.enemy_randomization.value,
             opts.enemy_randomization_blacklist,
             opts.commander_ace_borgs.value,
             opts.boss_borgs.value,
+            self.enemy_plando,
         )
         self.enemy_assignments = self.enemy_plan.assignments
         self.chapter_costs = enemies.chapter_costs(self.enemy_assignments, self.enemy_plan.inserts)
+
+    def _resolve_enemy_plando(self, opts: GotchaForceOptions) -> tuple[enemies.PlandoEntry, ...]:
+        modes = enemy_plando.EnemyModes(
+            opts.enemy_randomization.value, opts.commander_ace_borgs.value, opts.boss_borgs.value
+        )
+        resolution = enemy_plando.resolve(
+            opts.enemy_plando.value,
+            bool(opts.enemy_plando_force),
+            opts.enemy_randomization_blacklist,
+            (*self.chapters_in_pool, *self.goal_chapters),
+            modes,
+        )
+        for warning in resolution.warnings:
+            logging.warning("Gotcha Force (%s): enemy_plando: %s", self.player_name, warning)
+        return resolution.entries
 
     def _plan_missions(self, opts: GotchaForceOptions, tracker_slot: TrackerSlot) -> None:
         if tracker_slot is not None:
@@ -507,6 +533,8 @@ class GotchaForceWorld(World):
             slot_keys.START_AREAS: sorted(self.start_areas),
             slot_keys.PROGRESSION_BORGS: list(self.progression_borgs),
             slot_keys.BOX_BORGS: list(self.box_borgs),
+            slot_keys.BORG_COLORS: borg_color_ids(self.options.borg_randomization_color.value),
+            slot_keys.ENEMY_PLANDO: enemy_plando.to_slot_data(self.enemy_plando),
         }
 
     def _achievement_slot_data(self) -> dict[str, Any]:

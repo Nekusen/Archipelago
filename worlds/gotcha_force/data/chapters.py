@@ -186,12 +186,10 @@ BEHIND_COSMIC = frozenset([
     133, 135, 136, 137, 140, 141, 142, 143, 144, 145, 149, 150, 151, 152, 154, 165, 166, 169, 170, 171, 172, 190, 191,
 ])
 
-# the chapters of each fixed goal, the tutorial every game plays and the
-# Dark Knight variant that needs Neo G Red
+# the chapters of each fixed goal and the tutorial every game plays
 COSMIC_DRAGON_CHAPTER = 23
 GALACTIC_EMPEROR_CHAPTERS = (22, 137)
 DARK_KNIGHT_CHAPTERS = (24, 134)
-NEO_G_RED_CHAPTER = 134
 TUTORIAL_CHAPTER = 1
 
 # the won and lost versions of the same story point; a seed keeps one per pair

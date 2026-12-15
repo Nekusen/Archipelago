@@ -41,10 +41,12 @@ class CollectionStage(Stage):
         if block is None:
             return
         ids = self._collection_ids(block)
-        self._replace_new_game_g_red(save, ids, borg_count, client_logic.slot_value(slot, slot_keys.STARTING_BORG))
+        colors = client_logic.borg_colors(slot)
+        starting = client_logic.slot_value(slot, slot_keys.STARTING_BORG)
+        self._replace_new_game_g_red(save, ids, borg_count, starting, colors)
         desired = client_logic.desired_borgs(ap_state, client_logic.slot_value(slot, slot_keys.BOX_BORGS) or ())
-        self._upgrade_to_neo_g_red(save, ids, desired)
-        self._add_missing_borgs(save, block, ids, borg_count, [b for b in sorted(desired) if b not in ids])
+        self._upgrade_to_neo_g_red(save, ids, desired, colors)
+        self._add_missing_borgs(save, block, ids, borg_count, [b for b in sorted(desired) if b not in ids], colors)
         self._refresh_force_costs(save, ids)
         self._enforce_fragments(block, ap_state)
         self._apply_xp(save, ids, ap_state)
@@ -56,7 +58,9 @@ class CollectionStage(Stage):
             for entry in range(addresses.COLLECTION_SLOTS)
         ]
 
-    def _replace_new_game_g_red(self, save: int, ids: list[int], borg_count: int, starting: int) -> None:
+    def _replace_new_game_g_red(
+        self, save: int, ids: list[int], borg_count: int, starting: int, colors: list[int]
+    ) -> None:
         if (
             starting != G_RED
             and borg_count == len(NEW_GAME_COLLECTION)
@@ -65,25 +69,24 @@ class CollectionStage(Stage):
         ):
             self.dolphin.write_u16(save + addresses.SAVE_COLLECTION, starting)
             self.dolphin.write(
-                save + addresses.SAVE_COLLECTION + addresses.COLLECTION_COLOR_OFF,
-                bytes([random.randrange(addresses.BORG_COLOR_COUNT)]),
+                save + addresses.SAVE_COLLECTION + addresses.COLLECTION_COLOR_OFF, bytes([random.choice(colors)])
             )
             ids[addresses.NEW_GAME_ENTRY] = starting
 
-    def _upgrade_to_neo_g_red(self, save: int, ids: list[int], desired: set[int]) -> None:
+    def _upgrade_to_neo_g_red(self, save: int, ids: list[int], desired: set[int], colors: list[int]) -> None:
         if NEO_G_RED not in desired or NEO_G_RED in ids or G_RED not in ids:
             return
         entry = ids.index(G_RED)
         offset = save + addresses.SAVE_COLLECTION + addresses.COLLECTION_ENTRY * entry
         self.dolphin.write_u16(offset, NEO_G_RED)
-        self.dolphin.write(
-            offset + addresses.COLLECTION_COLOR_OFF, bytes([random.randrange(addresses.BORG_COLOR_COUNT)])
-        )
+        self.dolphin.write(offset + addresses.COLLECTION_COLOR_OFF, bytes([random.choice(colors)]))
         self.dolphin.write(offset + addresses.COLLECTION_LEVEL_OFF, bytes([addresses.COLLECTION_INITIAL_LEVEL]))
         self.dolphin.write_u32(offset + addresses.COLLECTION_EXP_OFF, 0)
         ids[entry] = NEO_G_RED
 
-    def _add_missing_borgs(self, save: int, block: bytes, ids: list[int], borg_count: int, missing: list[int]) -> None:
+    def _add_missing_borgs(
+        self, save: int, block: bytes, ids: list[int], borg_count: int, missing: list[int], colors: list[int]
+    ) -> None:
         for borg in missing:
             try:
                 free_slot = ids.index(addresses.NO_ID)
@@ -95,7 +98,7 @@ class CollectionStage(Stage):
             offset = save + addresses.SAVE_COLLECTION + addresses.COLLECTION_ENTRY * free_slot
             head = COLLECTION_ENTRY_HEAD.pack(
                 borg,
-                random.randrange(addresses.BORG_COLOR_COUNT),
+                random.choice(colors),
                 addresses.COLLECTION_INITIAL_LEVEL,
                 self._next_serial(block),
                 0,

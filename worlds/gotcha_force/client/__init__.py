@@ -18,7 +18,7 @@ from NetUtils import ClientStatus
 from .. import slot_keys
 from ..data import addresses
 from ..game import CLIENT_NAME, GAME_NAME
-from ..logic import enemies
+from ..logic import enemies, enemy_plando
 from ..logic.enemies import EnemyPlan
 from . import achievements as client_achievements
 from . import gui, inventory, queues, tracker
@@ -179,6 +179,7 @@ class GotchaForceContext(CommonContext):
             client_logic.slot_value(slot, slot_keys.ENEMY_RANDOMIZATION_BLACKLIST),
             client_logic.slot_value(slot, slot_keys.COMMANDER_ACE_BORGS),
             client_logic.slot_value(slot, slot_keys.BOSS_BORGS),
+            enemy_plando.from_slot_data(client_logic.slot_value(slot, slot_keys.ENEMY_PLANDO)),
         )
         self.enemy_writes = plan.assignments
         self.queue_edits = queues.custom_queue_plan(plan.inserts, plan.removes)

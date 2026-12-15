@@ -68,7 +68,7 @@ def _build_tables() -> tuple[dict[str, int], dict[str, ItemClassification]]:
         PROG_STORY_KEY: ItemClassification.progression,
         PROG_GF_CAP: ItemClassification.progression,
         GOTCHA_BOX: ItemClassification.progression,
-        PROG_G_RED: ItemClassification.progression,
+        PROG_G_RED: ItemClassification.useful,
         DEATH_CRYSTAL: ItemClassification.progression_skip_balancing,
         PROG_CMD_UPGRADE: ItemClassification.useful,
         FILLER_XP: ItemClassification.filler,

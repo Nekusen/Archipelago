@@ -9,15 +9,13 @@ from rule_builder.rules import Has, Rule, True_
 
 from . import items, locations
 from .data.achievements import STYLES, THEME_CHAPTERS, TRIBES
-from .data.chapters import CHAPTERS, NEO_G_RED_CHAPTER
+from .data.chapters import CHAPTERS
 from .data.companions import COMPANIONS
 from .data.spawns import SIGNATURE_BORGS
 from .items import (
     DEATH_CRYSTAL,
-    G_RED_COUNT,
     GF_CAP_STEPS,
     GOTCHA_BOX,
-    PROG_G_RED,
     PROG_GF_CAP,
     PROG_STORY_KEY,
     GotchaForceItem,
@@ -84,8 +82,6 @@ def chapter_missing_items(world: GotchaForceWorld, chapter: int, owned: Counter[
         if not owned[GOTCHA_BOX]:
             missing.append(GOTCHA_BOX)
         missing += [PROG_GF_CAP] * (needed - owned[PROG_GF_CAP])
-    if chapter == NEO_G_RED_CHAPTER:
-        missing += [PROG_G_RED] * (G_RED_COUNT - owned[PROG_G_RED])
     eligible = progression.eligible_partners(chapter)
     if eligible and not any(owned[items.commander_item_name(i)] for i in eligible):
         missing.append(items.commander_item_name(_seed_rotated_partner(eligible, world.enemy_seed)))
@@ -111,7 +107,7 @@ def _widest_opening(world: GotchaForceWorld, owned: Counter[str], asks: list[tup
 
 
 def goal_items(world: GotchaForceWorld) -> frozenset[str]:
-    names = {DEATH_CRYSTAL, GOTCHA_BOX, PROG_GF_CAP, PROG_G_RED}
+    names = {DEATH_CRYSTAL, GOTCHA_BOX, PROG_GF_CAP}
     names.update(items.area_access_item_name(CHAPTERS[chapter].tile) for chapter in world.goal_chapters)
     return frozenset(names)
 
@@ -161,8 +157,6 @@ def _access_parts(world: GotchaForceWorld, chapter: int) -> list[Rule]:
     cap_rule = _gf_rule(world, world.chapter_costs.get(chapter, 0))
     if cap_rule is not None:
         parts.append(cap_rule)
-    if chapter == NEO_G_RED_CHAPTER:
-        parts.append(Has(PROG_G_RED, count=G_RED_COUNT))
     partner = _partner_rule(chapter)
     if partner is not None:
         parts.append(partner)
